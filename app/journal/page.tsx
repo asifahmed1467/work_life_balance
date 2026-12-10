@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/features/Placeholder";
+import { Journal } from "@/components/features/Journal";
 
 export const metadata: Metadata = { title: "Journal" };
 
 export default function Page() {
-  return <Placeholder title="Journal" />;
+  return <Journal />;
 }

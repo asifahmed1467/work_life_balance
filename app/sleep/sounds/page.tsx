@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/features/Placeholder";
+import { Sounds } from "@/components/features/Sounds";
 
 export const metadata: Metadata = { title: "Sleep sounds" };
 
 export default function Page() {
-  return <Placeholder title="Sleep sounds" />;
+  return <Sounds />;
 }

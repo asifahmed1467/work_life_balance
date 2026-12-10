@@ -1,0 +1,1103 @@
+{
+ "report": [
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/",
+   "status": 200,
+   "shot": "r1-mobile-night-_home-20261210T060344.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "You've done enough today. Let's slow down together."
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/sleep",
+   "status": 200,
+   "shot": "r1-mobile-night-_sleep-20261210T060348.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Sleep wind-down"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/sleep/sounds",
+   "status": 200,
+   "shot": "r1-mobile-night-_sleep_sounds-20261210T060352.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Sleep sounds"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/sleep/schedule",
+   "status": 200,
+   "shot": "r1-mobile-night-_sleep_schedule-20261210T060355.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Sleep schedule"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/journal",
+   "status": 200,
+   "shot": "r1-mobile-night-_journal-20261210T060358.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Journal"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/guide",
+   "status": 200,
+   "shot": "r1-mobile-night-_guide-20261210T060401.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Dr. Mira"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/onboarding",
+   "status": 200,
+   "shot": "r1-mobile-night-_onboarding-20261210T060404.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Getting to know you"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/balance",
+   "status": 200,
+   "shot": "r1-mobile-night-_balance-20261210T060407.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Balance"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/profile",
+   "status": 200,
+   "shot": "r1-mobile-night-_profile-20261210T060410.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Settings"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/nutrition",
+   "status": 200,
+   "shot": "r1-mobile-night-_nutrition-20261210T060413.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Nutrition"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/challenges",
+   "status": 200,
+   "shot": "r1-mobile-night-_challenges-20261210T060416.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Detox challenges"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/learn",
+   "status": 200,
+   "shot": "r1-mobile-night-_learn-20261210T060419.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Learn"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/about",
+   "status": 200,
+   "shot": "r1-mobile-night-_about-20261210T060422.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "About Unwind"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/privacy",
+   "status": 200,
+   "shot": "r1-mobile-night-_privacy-20261210T060425.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Privacy"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "night",
+   "route": "/disclaimer",
+   "status": 200,
+   "shot": "r1-mobile-night-_disclaimer-20261210T060428.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Medical disclaimer"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/",
+   "status": 200,
+   "shot": "r1-mobile-day-_home-20261210T060432.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "You've done enough today. Let's slow down together."
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "nodes": [
+      "h1 :: Element has insufficient color contrast of 1.06 (foreground color: #f1effa, background color: #faf7f2, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+     ]
+    }
+   ],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/sleep",
+   "status": 200,
+   "shot": "r1-mobile-day-_sleep-20261210T060435.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Sleep wind-down"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/sleep/sounds",
+   "status": 200,
+   "shot": "r1-mobile-day-_sleep_sounds-20261210T060438.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Sleep sounds"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/sleep/schedule",
+   "status": 200,
+   "shot": "r1-mobile-day-_sleep_schedule-20261210T060441.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Sleep schedule"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/journal",
+   "status": 200,
+   "shot": "r1-mobile-day-_journal-20261210T060444.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Journal"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/guide",
+   "status": 200,
+   "shot": "r1-mobile-day-_guide-20261210T060447.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Dr. Mira"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/onboarding",
+   "status": 200,
+   "shot": "r1-mobile-day-_onboarding-20261210T060450.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Getting to know you"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/balance",
+   "status": 200,
+   "shot": "r1-mobile-day-_balance-20261210T060453.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Balance"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/profile",
+   "status": 200,
+   "shot": "r1-mobile-day-_profile-20261210T060456.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Settings"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/nutrition",
+   "status": 200,
+   "shot": "r1-mobile-day-_nutrition-20261210T060459.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Nutrition"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/challenges",
+   "status": 200,
+   "shot": "r1-mobile-day-_challenges-20261210T060502.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Detox challenges"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/learn",
+   "status": 200,
+   "shot": "r1-mobile-day-_learn-20261210T060505.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Learn"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/about",
+   "status": 200,
+   "shot": "r1-mobile-day-_about-20261210T060508.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "About Unwind"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/privacy",
+   "status": 200,
+   "shot": "r1-mobile-day-_privacy-20261210T060511.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Privacy"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "mobile",
+   "theme": "day",
+   "route": "/disclaimer",
+   "status": 200,
+   "shot": "r1-mobile-day-_disclaimer-20261210T060515.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 844,
+   "clientH": 844,
+   "h1": [
+    "Medical disclaimer"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/",
+   "status": 200,
+   "shot": "r1-desktop-night-_home-20261210T060518.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "You've done enough today. Let's slow down together."
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/sleep",
+   "status": 200,
+   "shot": "r1-desktop-night-_sleep-20261210T060522.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Sleep wind-down"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/sleep/sounds",
+   "status": 200,
+   "shot": "r1-desktop-night-_sleep_sounds-20261210T060524.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Sleep sounds"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/sleep/schedule",
+   "status": 200,
+   "shot": "r1-desktop-night-_sleep_schedule-20261210T060528.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Sleep schedule"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/journal",
+   "status": 200,
+   "shot": "r1-desktop-night-_journal-20261210T060530.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Journal"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/guide",
+   "status": 200,
+   "shot": "r1-desktop-night-_guide-20261210T060533.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Dr. Mira"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/onboarding",
+   "status": 200,
+   "shot": "r1-desktop-night-_onboarding-20261210T060537.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Getting to know you"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/balance",
+   "status": 200,
+   "shot": "r1-desktop-night-_balance-20261210T060539.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Balance"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/profile",
+   "status": 200,
+   "shot": "r1-desktop-night-_profile-20261210T060543.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Settings"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/nutrition",
+   "status": 200,
+   "shot": "r1-desktop-night-_nutrition-20261210T060546.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Nutrition"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/challenges",
+   "status": 200,
+   "shot": "r1-desktop-night-_challenges-20261210T060549.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Detox challenges"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/learn",
+   "status": 200,
+   "shot": "r1-desktop-night-_learn-20261210T060552.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Learn"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/about",
+   "status": 200,
+   "shot": "r1-desktop-night-_about-20261210T060555.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "About Unwind"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/privacy",
+   "status": 200,
+   "shot": "r1-desktop-night-_privacy-20261210T060558.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Privacy"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "night",
+   "route": "/disclaimer",
+   "status": 200,
+   "shot": "r1-desktop-night-_disclaimer-20261210T060601.png",
+   "dark": true,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Medical disclaimer"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/",
+   "status": 200,
+   "shot": "r1-desktop-day-_home-20261210T060605.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "You've done enough today. Let's slow down together."
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "nodes": [
+      "h1 :: Element has insufficient color contrast of 1.06 (foreground color: #f1effa, background color: #faf7f2, font size: 27.0pt (36px), font weight: normal). Expected contrast ratio of 3:1"
+     ]
+    }
+   ],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/sleep",
+   "status": 200,
+   "shot": "r1-desktop-day-_sleep-20261210T060608.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Sleep wind-down"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/sleep/sounds",
+   "status": 200,
+   "shot": "r1-desktop-day-_sleep_sounds-20261210T060611.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Sleep sounds"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/sleep/schedule",
+   "status": 200,
+   "shot": "r1-desktop-day-_sleep_schedule-20261210T060614.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Sleep schedule"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/journal",
+   "status": 200,
+   "shot": "r1-desktop-day-_journal-20261210T060617.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Journal"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/guide",
+   "status": 200,
+   "shot": "r1-desktop-day-_guide-20261210T060620.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Dr. Mira"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/onboarding",
+   "status": 200,
+   "shot": "r1-desktop-day-_onboarding-20261210T060623.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Getting to know you"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/balance",
+   "status": 200,
+   "shot": "r1-desktop-day-_balance-20261210T060626.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Balance"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/profile",
+   "status": 200,
+   "shot": "r1-desktop-day-_profile-20261210T060629.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Settings"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/nutrition",
+   "status": 200,
+   "shot": "r1-desktop-day-_nutrition-20261210T060632.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Nutrition"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/challenges",
+   "status": 200,
+   "shot": "r1-desktop-day-_challenges-20261210T060635.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Detox challenges"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/learn",
+   "status": 200,
+   "shot": "r1-desktop-day-_learn-20261210T060638.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Learn"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/about",
+   "status": 200,
+   "shot": "r1-desktop-day-_about-20261210T060641.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "About Unwind"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/privacy",
+   "status": 200,
+   "shot": "r1-desktop-day-_privacy-20261210T060644.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Privacy"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  },
+  {
+   "vp": "desktop",
+   "theme": "day",
+   "route": "/disclaimer",
+   "status": 200,
+   "shot": "r1-desktop-day-_disclaimer-20261210T060647.png",
+   "dark": false,
+   "overflowX": null,
+   "scrollH": 900,
+   "clientH": 900,
+   "h1": [
+    "Medical disclaimer"
+   ],
+   "smallTargets": [],
+   "brokenImg": [],
+   "axe": [],
+   "log": []
+  }
+ ],
+ "broken": []
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { BookOpen, House, MessageCircle, Moon, Scale, Settings } from "lucide-react";
+import { NowPlayingBar } from "@/components/audio/NowPlayingBar";
 import { useRestoreLanguage, useT } from "@/lib/i18n";
 import { isNight, THEME_KEY, type ThemeChoice } from "@/lib/theme";
 
@@ -48,6 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Link>
       <main className="relative mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-14 pb-28">
         {children}
+        <NowPlayingBar />
       </main>
       <nav
         aria-label={t("Main", "প্রধান")}

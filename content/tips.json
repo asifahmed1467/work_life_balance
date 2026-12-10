@@ -1,0 +1,117 @@
+{
+  "_note": "Draft general wellbeing tips. NOT yet reviewed by a psychologist or nutritionist.",
+  "tips": [
+    {
+      "id": "rough-nights",
+      "title": { "en": "A few rough nights", "bn": "কয়েকটা রাত ভালো যায়নি" },
+      "body": {
+        "en": "That happens, and it is not your fault. Tonight, try one gentle change: keep the room dark and cool, and leave the phone outside arm's reach. Waking at the same time each morning also helps your rhythm settle.",
+        "bn": "এমন হতেই পারে, এতে আপনার দোষ নেই। আজ রাতে একটা ছোট পরিবর্তন করে দেখুন: ঘর অন্ধকার আর ঠান্ডা রাখুন, ফোনটা হাতের নাগালের বাইরে রাখুন। প্রতিদিন একই সময়ে ঘুম থেকে উঠলেও শরীরের ছন্দ ঠিক হতে সাহায্য করে।"
+      }
+    },
+    {
+      "id": "short-sleep",
+      "title": { "en": "Your nights have been short", "bn": "ঘুম কম হচ্ছে" },
+      "body": {
+        "en": "Try starting your wind-down 15 minutes earlier tonight. A small step is easier to keep than a big jump. If you can, have your last tea or coffee in the early afternoon.",
+        "bn": "আজ ঘুমের প্রস্তুতি ১৫ মিনিট আগে শুরু করে দেখুন। হঠাৎ বড় পরিবর্তনের চেয়ে ছোট পদক্ষেপ ধরে রাখা সহজ। পারলে দিনের শেষ চা বা কফিটা দুপুরের দিকেই সেরে ফেলুন।"
+      }
+    },
+    {
+      "id": "low-mood",
+      "title": { "en": "It has felt heavy lately", "bn": "ইদানীং মনটা ভারী লাগছে" },
+      "body": {
+        "en": "You don't have to carry it alone. Consider telling someone you trust how these days have been. If it feels like too much, the support lines on the Guide page are there for you.",
+        "bn": "একা একা বয়ে বেড়াতে হবে না। বিশ্বাস করেন এমন কাউকে বলতে পারেন দিনগুলো কেমন যাচ্ছে। খুব বেশি ভারী লাগলে গাইড পাতার সহায়তা নম্বরগুলো আপনার জন্যই আছে।"
+      }
+    },
+    {
+      "id": "stress",
+      "title": { "en": "Setting the day down", "bn": "দিনের চাপটা নামিয়ে রাখুন" },
+      "body": {
+        "en": "When stress runs high, a slow breath out can help your body ease. Breathe in for four, out for six, a few times. Writing tomorrow's worries down can also give your mind permission to rest.",
+        "bn": "চাপ বেশি থাকলে ধীরে শ্বাস ছাড়া শরীরকে একটু হালকা করতে পারে। চার গুনে শ্বাস নিন, ছয় গুনে ছাড়ুন, কয়েকবার। কালকের চিন্তাগুলো লিখে রাখলেও মন একটু বিশ্রাম পায়।"
+      }
+    },
+    {
+      "id": "low-energy",
+      "title": { "en": "Gentle fuel for a tired day", "bn": "ক্লান্ত দিনে হালকা যত্ন" },
+      "body": {
+        "en": "On low-energy days, regular meals and water often help more than extra cups of cha. A short walk in daylight can lift you too, and supports tonight's sleep.",
+        "bn": "শক্তি কম লাগলে বাড়তি চায়ের চেয়ে সময়মতো খাওয়া আর পানি পান প্রায়ই বেশি কাজে দেয়। দিনের আলোতে একটু হাঁটলে ভালো লাগতে পারে, রাতের ঘুমেও সাহায্য করে।"
+      }
+    },
+    {
+      "id": "screen-time",
+      "title": { "en": "Something gentler than scrolling", "bn": "স্ক্রলের বদলে কোমল কিছু" },
+      "body": {
+        "en": "Many people find the phone hard to put down at night. Try choosing a 'last scroll' time, then switch to a soft sound or a few pages of a book.",
+        "bn": "রাতে ফোন রেখে দেওয়া অনেকের জন্যই কঠিন। একটা 'শেষ স্ক্রলের' সময় ঠিক করুন, তারপর হালকা কোনো শব্দ শুনুন বা বইয়ের কয়েক পাতা পড়ুন।"
+      }
+    },
+    {
+      "id": "wind-down-helps",
+      "title": { "en": "Winding down seems to suit you", "bn": "ঘুমের প্রস্তুতি আপনার কাজে লাগছে মনে হচ্ছে" },
+      "body": {
+        "en": "In your recent notes, you slept longer on nights when you used the wind-down. Maybe give yourself that quiet time again tonight.",
+        "bn": "আপনার সাম্প্রতিক হিসাবে, যেসব রাতে ঘুমের প্রস্তুতি নিয়েছেন, সেসব রাতে ঘুম বেশি হয়েছে। আজও নিজেকে সেই শান্ত সময়টুকু দিতে পারেন।"
+      }
+    },
+    {
+      "id": "good-streak",
+      "title": { "en": "Lovely, restful nights", "bn": "চমৎকার, শান্ত ঘুমের রাত" },
+      "body": {
+        "en": "Your last few nights have felt good. Notice what helped, and keep it simple. No need to be perfect.",
+        "bn": "গত কয়েকটা রাত ভালো কেটেছে। কী কাজে লেগেছে খেয়াল করুন, আর সহজভাবে চালিয়ে যান। নিখুঁত হওয়ার দরকার নেই।"
+      }
+    },
+    {
+      "id": "struggle-scrolling",
+      "title": { "en": "Give the phone a bedtime too", "bn": "ফোনেরও একটা ঘুমের সময় থাকুক" },
+      "body": {
+        "en": "Charging your phone away from the bed makes the late-night scroll a little less automatic.",
+        "bn": "বিছানা থেকে দূরে ফোন চার্জে রাখলে রাত জেগে স্ক্রল করার অভ্যাসটা একটু কমে আসে।"
+      }
+    },
+    {
+      "id": "struggle-stress",
+      "title": { "en": "A worry window", "bn": "চিন্তার জন্য আলাদা সময়" },
+      "body": {
+        "en": "Set aside ten minutes in the early evening to write down what is on your mind, with one next step for each. At night, you can remind yourself it is already noted.",
+        "bn": "সন্ধ্যায় দশ মিনিট রাখুন মাথায় ঘুরতে থাকা কথাগুলো লিখতে, প্রতিটার পাশে একটা করে পরের পদক্ষেপ। রাতে নিজেকে বলতে পারবেন, এটা তো লেখা আছে।"
+      }
+    },
+    {
+      "id": "struggle-work",
+      "title": { "en": "Close the work day", "bn": "কাজের দিনটা শেষ করুন" },
+      "body": {
+        "en": "A small ending ritual helps: note tomorrow's first task, close the laptop, and say 'done for today'.",
+        "bn": "ছোট একটা নিয়ম কাজে দেয়: কালকের প্রথম কাজটা লিখে রাখুন, ল্যাপটপ বন্ধ করুন, আর মনে মনে বলুন 'আজকের মতো শেষ'।"
+      }
+    },
+    {
+      "id": "struggle-diet",
+      "title": { "en": "Dinner a little earlier", "bn": "রাতের খাবার একটু আগে" },
+      "body": {
+        "en": "A lighter dinner two to three hours before bed lets your body rest instead of digest. If you are hungry later, something small like a banana is a gentle choice.",
+        "bn": "ঘুমের দুই-তিন ঘণ্টা আগে হালকা রাতের খাবার খেলে শরীর হজমের চাপ ছাড়াই বিশ্রাম পায়। পরে খিদে পেলে কলার মতো অল্প কিছু খেতে পারেন।"
+      }
+    },
+    {
+      "id": "same-wake",
+      "title": { "en": "One steady anchor", "bn": "একটা নিয়মিত সময়" },
+      "body": {
+        "en": "A similar wake-up time every day, weekends too, helps your body know when to feel sleepy.",
+        "bn": "ছুটির দিনসহ প্রতিদিন কাছাকাছি সময়ে ঘুম থেকে উঠলে শরীর বুঝে নেয় কখন ঘুম পাওয়ার কথা।"
+      }
+    },
+    {
+      "id": "morning-light",
+      "title": { "en": "Morning light", "bn": "সকালের আলো" },
+      "body": {
+        "en": "A few minutes of daylight soon after waking helps set your body clock for the evening.",
+        "bn": "ঘুম থেকে উঠে কিছুক্ষণ দিনের আলোতে থাকলে শরীরের ঘড়ি রাতের জন্য ঠিক হতে সাহায্য পায়।"
+      }
+    }
+  ]
+}
