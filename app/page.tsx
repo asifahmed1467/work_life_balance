@@ -57,7 +57,7 @@ export default function Home() {
             <li key={href}>
               <Link
                 href={href}
-                className="inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline"
+                className="inline-flex min-h-12 min-w-12 justify-center items-center underline-offset-4 hover:text-foreground hover:underline"
               >
                 {t(en, bn)}
               </Link>

@@ -46,3 +46,5 @@ next-env.d.ts
 /playwright-report/
 .playwright-mcp/
 /tests/screenshots/*.png
+/tests/walkthrough/*.log
+/tests/walkthrough/*.json

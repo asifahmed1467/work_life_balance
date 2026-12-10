@@ -38,7 +38,7 @@ export function DayNightBackground({ bedtime = "23:00", className, children }: D
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit]"
-        style={{ background: "linear-gradient(180deg, #1e2a5a 0%, #51376b 55%, #8a4a60 100%)" }}
+        style={{ background: "linear-gradient(180deg, #1e2a5a 0%, #51376b 55%, #6a3850 100%)" }}
       />
       <div
         aria-hidden
