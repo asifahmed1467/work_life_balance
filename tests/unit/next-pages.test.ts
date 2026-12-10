@@ -21,6 +21,10 @@ describe("focus countdown", () => {
     expect(countdown(59_001)).toBe("01:00");
     expect(countdown(-500)).toBe("00:00");
   });
+
+  it("uses Bangla digits in Bangla", () => {
+    expect(countdown(25 * 60_000, "bn")).toBe("২৫:০০");
+  });
 });
 
 describe("meal times", () => {

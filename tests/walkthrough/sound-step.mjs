@@ -18,7 +18,10 @@ for (const [vp, opts] of Object.entries({
     await page.goto("/sleep", { timeout: 60_000 });
     await page.getByRole("button", { name: /Start · 5 minutes/ }).click();
     await page.getByRole("button", { name: "Next", exact: true }).click();
-    await page.getByRole("button", { name: "Skip", exact: true }).click();
+    await page.getByRole("heading", { name: "Relax from head to toe" }).waitFor();
+    await page.getByRole("button", { name: "Skip", exact: true }).click(); // body scan
+    await page.getByRole("heading", { name: "What's on your mind?" }).waitFor();
+    await page.getByRole("button", { name: "Skip", exact: true }).click(); // brain dump
     await page.getByRole("button", { name: /Rain/ }).first().click();
     await page.waitForTimeout(1500);
     await page.screenshot({ path: path.join(shots, `r6-${vp}-sound-step-${stamp()}.png`) });

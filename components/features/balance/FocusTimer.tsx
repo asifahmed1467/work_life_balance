@@ -98,7 +98,7 @@ export function FocusTimer() {
             <Choice
               key={minutes}
               selected={focusMinutes === minutes}
-              onClick={() => useFocusTimer.setState({ focusMinutes: minutes })}
+              onClick={() => useFocusTimer.setState({ focusMinutes: minutes, timeUp: null })}
               className="flex-1 px-2!"
             >
               {t(`${minutes} min`, `${num(minutes)} মিনিট`)}

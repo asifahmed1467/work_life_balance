@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             const active =
               href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(href) || (href === "/more" && /^\/(balance|nutrition|challenges|learn|about)/.test(pathname));
+                : pathname.startsWith(href) || (href === "/more" && /^\/(balance|nutrition|challenges|learn|profile|about|privacy|disclaimer)/.test(pathname));
             return (
               <li key={href} className="flex-1">
                 <Link

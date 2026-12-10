@@ -9,16 +9,7 @@ since then comes from reading the code, unit tests and the production build. Not
 | # | Severity | Owner | Bug |
 |---|----------|-------|-----|
 | 10 | Low | Lead (`public/sw.js`), known limitation | Offline, moving between pages cannot fetch the route data, so Next reloads the whole page and any playing sound stops. |
-| 18 | Medium | Lead (`globals.css`) | Keyboard focus ring is under 3:1 on plain links and disclosures (tiles on `/balance`, list on `/learn`, "All reads", `/challenges` phone help). They only get `outline-ring/50`: 2.14 to 2.18 by day, 2.55 to 2.85 by night. Solid `--ring` would pass (5.76 or more). Not seen on screen. **Fixed by lead in globals.css, not seen on screen.** |
-| 19 | Medium | Feature Engineer (`balance/Wheel.tsx`) | Screen readers hear nothing after pressing + or -: the new value is not in a live region, and the "N of 24 hours" total is inside `aria-hidden`, so it is never read. At 24 hours the + buttons go disabled with no explanation. |
-| 20 | Medium | Feature Engineer (`Challenges.tsx`, `balance/*`, `Nutrition.tsx`) | Keyboard focus is lost when the focused button disappears or becomes disabled: challenge "Start"; last shutdown step and its "Undo"; timer "Reset"; wheel - at 0 and + at 24; water "Undo" at 0. The "Day complete" `role="status"` is inserted already filled, so it may not be announced. Not tried in a browser. |
-| 21 | Medium | Feature Engineer (`Challenges.tsx`) | Phone-help `<summary>` is `display:flex`, which removes the open/close triangle. Nothing else shows that it expands. Not seen on screen. |
-| 22 | Low | Feature Engineer (`lib/balance.ts`, `FocusTimer.tsx`) | The countdown shows Western digits in Bangla mode. |
 | 23 | Low | Feature Engineer (`app/*/page.tsx`) | Page titles stay English in Bangla mode (browser tab and the first thing a screen reader says). |
-| 24 | Low | Feature Engineer (`Nutrition.tsx`) | Estimated, not seen: at 360px "এক গ্লাস যোগ করুন" may spill out of its button (no wrapping, and it can shrink below its text beside "ফিরিয়ে নিন"). |
-| 25 | Low | Feature Engineer (`Challenges.tsx`) | With both challenges shown, the buttons share names ("Start", "I did it") with no challenge name. The done button also changes its label and `aria-pressed` together, so it reads "Done for today, pressed". |
-| 26 | Low | Feature Engineer (`Nutrition.tsx`) | A failed water save is silent; other tools on `/balance` and `/challenges` show an alert. |
-| 27 | Low | Lead (`globals.css`) | By day, wheel colours 2 to 5 are 2.05 to 2.88 against the card (under 3:1). The rows give the same values as text, so no information is lost. **Fixed by lead in globals.css, not seen on screen.** |
 
 ## Fixed
 
@@ -40,14 +31,30 @@ since then comes from reading the code, unit tests and the production build. Not
 | 8 | Lead (`BreathingOrb.tsx`) | The landing orb announced every breathing phase. | Announcements are off on `/`. |
 | 9 | Lead (`BreathingOrb.tsx`) | A small orb could clip its label onto the dark sky. | The label wraps inside the core. Not seen on screen. |
 | 11 | Lead (Settings, info pages) | Footer links were narrower than 48px. | `min-w-12`. |
+| 18 | Lead (`globals.css`) | Focus ring on plain links and disclosures was under 3:1. | `outline-ring` is solid: 5.76 or more. Computed, not seen. |
+| 19 | Feature Engineer (`Wheel.tsx`) | Wheel changes and total were silent to screen readers. | Persistent `role="status"` gives area, hours and total; the full-day note is shown and spoken. Read in code. |
+| 20 | Feature Engineer | Focus was lost when buttons disappeared or disabled. | Focus moves on (Start, shutdown, Undo, Reset); wheel and water use `aria-disabled`. Read in code. |
+| 21 | Feature Engineer (`Challenges.tsx`) | Phone-help summary had no triangle. | No longer `flex`. Read in code. |
+| 22 | Feature Engineer (`lib/balance.ts`) | Western digits in the Bangla countdown. | Unit tested. |
+| 24 | Feature Engineer (`Nutrition.tsx`) | Water button text could spill at 360px. | Wraps and grows. Read in code. |
+| 25 | Feature Engineer (`Challenges.tsx`) | Buttons shared names; label and `aria-pressed` both changed. | Names include the challenge; `aria-pressed` removed. Read in code. |
+| 26 | Feature Engineer (`Nutrition.tsx`) | Failed water save was silent. | Shows an alert. Read in code. |
+| 27 | Lead (`globals.css`) | Day wheel colours 2 to 5 under 3:1. | Now 4.32 or more on the card, 3.61 or more on the track. Computed. |
+| 28 | Lead (`ThemePicker.tsx`) | Sky unlock text did not say the nights must be in a row. | Wording says "in a row". |
+| 29 | Lead (`ui/switch.tsx`) | A switched-on toggle was hard to see by day. | Day track uses `--ring`. Not seen on screen. |
+| 30 | Lead (`ThemePicker.tsx`) | Faint focus ring on sky cards. | Solid `--ring` outline. Not seen on screen. |
+| 31 | Lead (`WindDown.tsx`) | Skies unlocked only while Journal was open. | Also unlocked when a wind-down starts. |
+| 32 | Lead (`FocusTimer.tsx`) | "Time is up" stayed after picking a length. | Picking a length clears it. |
+| 33 | Lead (`WindDown.tsx`) | First body-scan part probably not announced. | Words are added after the live region appears. Not tried with a screen reader. |
+| 34 | Lead (`AppShell.tsx`) | No tab highlighted on settings and info pages. | They highlight More. |
 
 ## Test notes (not product bugs)
 
-- `tests/e2e/journeys.spec.ts` has not been run since the later source edits. Selectors were re-checked against the code by reading only.
+- `tests/e2e/journeys.spec.ts` and `tests/walkthrough/*.mjs` are updated for the 5-step wind-down and the More tab, but have not been run. `tests/screenshots/` predates the new work.
 - `npm test` from Git Bash with a `/c/...` working directory failed every file with "Vitest failed to find the runner". From PowerShell it passes.
 - During the earlier browser rounds, Journey A failed twice on mobile because the dev server reloaded while source files were being saved.
 
-## Last checks (after all editing stopped)
+## Last checks (phase 2)
 
-`npm run lint`, `npx tsc --noEmit`, `npm test` (119 of 119) and the production build into `.next-check` pass.
-Landing first-load JS is 128 kB (budget 150 kB).
+`npm run lint`, `npx tsc --noEmit`, `npm test` (184 of 184) and the production build into `.next-check` pass.
+Landing first-load JS is 133 kB (budget 150 kB).

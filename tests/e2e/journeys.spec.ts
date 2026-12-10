@@ -46,9 +46,12 @@ test("A: 1 AM, two taps to wind down, then the timer stops the sound", async ({ 
 
   await page.getByRole("link", { name: "Help me sleep" }).click(); // tap 1
   await button(page, /Start · 5 minutes/).click(); // tap 2
-  await expect(page.getByText("Step 1 of 4")).toBeVisible();
+  await expect(page.getByText("Step 1 of 5")).toBeVisible();
 
   await page.clock.runFor("02:05"); // breathing advances by itself
+  await expect(page.getByRole("heading", { name: "Relax from head to toe" })).toBeVisible();
+  await expect(page.getByText("Step 2 of 5")).toBeVisible();
+  await page.clock.runFor("01:30"); // so does the body scan (90 seconds in the 5-minute plan)
   await page.getByRole("textbox", { name: "Your worries" }).fill("The report is due on Sunday.");
   await button(page, "Put it away").click();
   await page.clock.runFor("00:15"); // paper boat floats away

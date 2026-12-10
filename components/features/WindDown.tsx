@@ -9,15 +9,17 @@ import { DayNightBackground } from "@/components/animations/DayNightBackground";
 import { NightSky } from "@/components/animations/NightSky";
 import { PaperBoat } from "@/components/animations/PaperBoat";
 import { ScreenFade } from "@/components/animations/ScreenFade";
+import { unlockSkies } from "@/components/animations/skyTheme";
 import { SleepTimer } from "@/components/audio/SleepTimer";
 import { SoundMixer } from "@/components/audio/SoundMixer";
 import { useAudio } from "@/components/audio/store";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { BODY_REGIONS, scanPosition } from "@/lib/body-scan";
-import { getProfile, markWindDownUsed } from "@/lib/db";
+import { db, getProfile, markWindDownUsed } from "@/lib/db";
 import { useT } from "@/lib/i18n";
 import { detectDistress } from "@/lib/safety";
+import { windDownStreak } from "@/lib/streak";
 import { HelpCard } from "./HelpCard";
 import { StepHeading, useNumber } from "./shared";
 
@@ -53,7 +55,10 @@ export function WindDown() {
     setLength(minutes);
     setPhase("breathe");
     // Remembered for insights and the guide; the routine works even if saving fails.
-    markWindDownUsed().catch(() => {});
+    // Skies unlock here too, so a run counts even if the journal is never opened.
+    markWindDownUsed()
+      .then(async () => unlockSkies(windDownStreak(await db.sleepLogs.toArray())))
+      .catch(() => {});
   };
 
   const toSound = () => {
@@ -220,6 +225,8 @@ function BodyScanStep({
   const t = useT();
   const [startedAt] = useState(() => Date.now());
   const [region, setRegion] = useState(0);
+  // The words go in after the live region exists, so the first part is read out too.
+  const [ready, setReady] = useState(false);
   const done = useRef(onDone);
   useEffect(() => {
     done.current = onDone;
@@ -230,6 +237,7 @@ function BodyScanStep({
       const position = scanPosition(Date.now() - startedAt, length);
       if (position.done) done.current();
       else setRegion(position.region);
+      setReady(true);
     }, 500);
     return () => window.clearInterval(id);
   }, [startedAt, length]);
@@ -242,8 +250,8 @@ function BodyScanStep({
       <BodyScan region={region} running />
       {/* The part of the body is always announced; the words are shown only if wanted. */}
       <div aria-live="polite" aria-atomic className={guide ? "flex min-h-28 flex-col gap-2" : "sr-only"}>
-        <p className="text-lg font-semibold">{t(part.en, part.bn)}</p>
-        {guide && <p className="text-muted-foreground">{t(part.cueEn, part.cueBn)}</p>}
+        {ready && <p className="text-lg font-semibold">{t(part.en, part.bn)}</p>}
+        {ready && guide && <p className="text-muted-foreground">{t(part.cueEn, part.cueBn)}</p>}
       </div>
       <Button variant="ghost" className={QUIET} onClick={onToggleGuide}>
         {guide ? t("Hide the words", "লেখা লুকান") : t("Show the words", "লেখা দেখান")}

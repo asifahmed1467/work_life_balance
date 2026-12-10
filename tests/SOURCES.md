@@ -80,3 +80,10 @@ Not health claims, but a wrong number would matter most. Please call or check th
 
 Not covered here: the health suggestions in `content/challenges.ts`, the 20-20-20 style eye break on
 `/balance`, and `content/tips.json`.
+
+## Phase 2 additions (body scan, sounds, reminders, timer, sky themes, More)
+
+Checked by reading: no new cited source and no new explicit health claim. The body-scan cues
+(`lib/body-scan.ts`) are relaxation instructions, not claims. They do imply that a body scan helps
+with winding down; that is **unverified** and has no source in the app. The Learn articles and the
+Nutrition page text are unchanged, so the tables above still apply.

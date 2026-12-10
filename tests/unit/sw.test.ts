@@ -14,6 +14,7 @@ let online: boolean;
 let fetched: string[];
 let names: string[];
 let deleted: string[];
+let clients: Record<string, unknown>;
 
 const absolute = (input: string | Req) => new URL(typeof input === "string" ? input : input.url, ORIGIN).href;
 
@@ -50,11 +51,12 @@ beforeEach(() => {
       return Response.redirect(new URL(url, ORIGIN));
     }
   }
+  clients = { claim: async () => {} };
   const self = {
     location: { origin: ORIGIN, href: `${ORIGIN}/sw.js?v=b1` },
     addEventListener: (type: string, handler: Handler) => (handlers[type] = handler),
     skipWaiting: async () => {},
-    clients: { claim: async () => {} },
+    clients,
   };
   new Function("self", "caches", "fetch", "Response", source)(self, caches, fetchFake, FakeResponse);
 });
@@ -133,5 +135,45 @@ describe("service worker", () => {
   it("saves only build files that the page asks it to", async () => {
     await dispatch("message", { cache: [`${ORIGIN}/_next/static/chunks/howler.js`, `${ORIGIN}/journal`] });
     expect([...stored.keys()]).toEqual([`${ORIGIN}/_next/static/chunks/howler.js`]);
+  });
+
+  it("precaches the More screen and the fan and monsoon sounds", async () => {
+    await dispatch("install");
+    for (const path of ["/more", "/audio/fan.wav", "/audio/monsoon.wav"]) {
+      expect(stored.has(`${ORIGIN}${path}`), path).toBe(true);
+    }
+  });
+
+  /** Taps a notification with the given open windows; says what the worker did. */
+  async function tap(windows: { focus: () => Promise<void> }[], data?: unknown) {
+    const opened: string[] = [];
+    let query: unknown;
+    let closed = false;
+    let done: Promise<unknown> = Promise.resolve();
+    Object.assign(clients, {
+      matchAll: async (options: unknown) => ((query = options), windows),
+      openWindow: async (url: string) => void opened.push(url),
+    });
+    handlers.notificationclick({
+      notification: { close: () => (closed = true), data },
+      waitUntil: (p: Promise<unknown>) => (done = p),
+    });
+    await done;
+    return { opened, query, closed };
+  }
+
+  it("closes the notification and focuses an open window", async () => {
+    let focused = 0;
+    const window = { focus: async () => void focused++ };
+    const result = await tap([window, window]);
+    expect(result.closed).toBe(true);
+    expect(focused).toBe(1);
+    expect(result.opened).toEqual([]);
+    expect(result.query).toEqual({ type: "window", includeUncontrolled: true });
+  });
+
+  it("opens Unwind when no window is open", async () => {
+    expect((await tap([])).opened).toEqual(["/"]);
+    expect((await tap([], { url: "/sleep" })).opened).toEqual(["/sleep"]);
   });
 });

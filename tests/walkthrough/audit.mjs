@@ -15,7 +15,7 @@ mkdirSync(shots, { recursive: true });
 const round = process.argv[2] ?? "r1";
 const routes = process.argv.length > 3 ? process.argv.slice(3) : [
   "/", "/sleep", "/sleep/sounds", "/sleep/schedule", "/journal", "/guide", "/onboarding",
-  "/balance", "/profile", "/nutrition", "/challenges", "/learn", "/about", "/privacy", "/disclaimer",
+  "/more", "/balance", "/profile", "/nutrition", "/challenges", "/learn", "/about", "/privacy", "/disclaimer",
 ];
 const stamp = () => new Date().toISOString().replace(/[-:]/g, "").slice(0, 15);
 const viewports = {

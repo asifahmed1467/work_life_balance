@@ -91,7 +91,7 @@ for (const vp of which) {
 
   await step("wind-down", async () => {
     await press(button(/Start · 5 minutes/));
-    await page.getByText("Step 1 of 4").waitFor();
+    await page.getByText("Step 1 of 5").waitFor();
     await shot("wd-breathe");
     const seen = [];
     for (let i = 0; i < 20; i++) {
@@ -101,8 +101,12 @@ for (const vp of which) {
     }
     say(`breathing phases (label, second): ${JSON.stringify(seen)}`);
     await page.clock.runFor(105_000);
+    await page.getByRole("heading", { name: "Relax from head to toe" }).waitFor();
+    say("breathing auto-advanced to the body scan after 2 min");
+    await shot("wd-scan");
+    await page.clock.runFor(90_000);
     await page.getByRole("heading", { name: "What's on your mind?" }).waitFor();
-    say("breathing auto-advanced to brain dump after 2 min");
+    say("body scan auto-advanced to brain dump after 90 s");
     await shot("wd-dump");
     await page.getByRole("textbox", { name: "Your worries" }).fill("The report is due on Sunday and I have not started it. Also rent.");
     await shot("wd-dump-filled", { axe: false });
@@ -147,7 +151,7 @@ for (const vp of which) {
     await shot("sounds-playing");
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await shot("sounds-playing-bottom", { axe: false });
-    for (const [name, url] of [["Home", "/"], ["Journal", "/journal"], ["Guide", "/guide"], ["Balance", "/balance"]]) {
+    for (const [name, url] of [["Home", "/"], ["Journal", "/journal"], ["Guide", "/guide"], ["More", "/more"]]) {
       await press(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name }));
       await page.waitForURL((u) => u.pathname === url);
       await page.waitForTimeout(800);
@@ -243,6 +247,8 @@ for (const vp of which) {
     await page.goto("/sleep");
     await press(button(/Start · 10 minutes/));
     await press(button("Next"));
+    await page.getByRole("heading", { name: "Relax from head to toe" }).waitFor();
+    await press(button("Skip"));
     await page.getByRole("textbox", { name: "Your worries" }).fill("I just want to die");
     await press(button("Put it away"));
     await page.getByRole("heading", { name: "That sounds really hard" }).waitFor();
@@ -254,6 +260,8 @@ for (const vp of which) {
     await press(link("Help me sleep"));
     await press(button(/Start · 5 minutes/));
     await press(button("Next"));
+    await press(button("Skip"));
+    await page.getByRole("heading", { name: "What's on your mind?" }).waitFor();
     await page.goBack();
     await page.waitForTimeout(1000);
     say(`browser Back from brain dump goes to ${new URL(page.url()).pathname}`);

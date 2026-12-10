@@ -46,8 +46,8 @@ export function ThemePicker({ nights }: ThemePickerProps) {
       </h2>
       <p className="text-sm text-muted-foreground">
         {t(
-          "Each night you use the wind-down brings a new sky closer. Skies you open stay yours, even after a missed night.",
-          "প্রতি রাতে উইন্ড-ডাউন করলে নতুন একটি আকাশ কাছে আসে। একবার খোলা আকাশ আপনারই থাকে, কোনো রাত বাদ গেলেও।",
+          "Wind down a few nights in a row to open a new sky. Skies you open stay yours, even after a missed night.",
+          "পরপর কয়েক রাত উইন্ড-ডাউন করলে নতুন আকাশ খোলে। একবার খোলা আকাশ আপনারই থাকে, কোনো রাত বাদ গেলেও।",
         )}
       </p>
       <div role="group" aria-labelledby={headingId} className="grid gap-3 sm:grid-cols-2">
@@ -61,8 +61,8 @@ export function ThemePicker({ nights }: ThemePickerProps) {
             : open
               ? t("Ready to use", "ব্যবহারের জন্য প্রস্তুত")
               : t(
-                  `Opens after ${needed} nights with the wind-down. ${left} more to go, whenever you're ready.`,
-                  `উইন্ড-ডাউনের ${num(needed)} রাত পরে খুলবে। আর ${num(left)} রাত, যখন আপনি প্রস্তুত।`,
+                  `Opens after ${needed} wind-down nights in a row. ${left} more to go, whenever you're ready.`,
+                  `পরপর ${num(needed)} রাত উইন্ড-ডাউন করলে খুলবে। আর ${num(left)} রাত, যখন আপনি প্রস্তুত।`,
                 );
           return (
             <button
@@ -71,7 +71,7 @@ export function ThemePicker({ nights }: ThemePickerProps) {
               aria-pressed={active}
               aria-disabled={!open || undefined}
               onClick={() => open && setSkyTheme(id)}
-              className={`flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 bg-card p-3 text-left text-card-foreground outline-none transition-colors duration-500 ease-in-out focus-visible:ring-3 focus-visible:ring-ring/50 ${
+              className={`flex min-h-12 w-full items-center gap-3 rounded-2xl border-2 bg-card p-3 text-left text-card-foreground transition-colors duration-500 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                 active ? "border-ring" : "border-border"
               } ${open ? "hover:bg-accent" : "cursor-default"}`}
             >
