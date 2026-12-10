@@ -37,9 +37,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useT();
   useAutoTheme();
   useRestoreLanguage();
+  // Home and the wind-down are night scenes at any hour, so the nav and settings icon match them.
+  const nightScene = pathname === "/" || pathname === "/sleep";
 
   return (
-    <>
+    <div className={nightScene ? "dark contents" : "contents"}>
       <Link
         href="/profile"
         aria-label={t("Settings", "সেটিংস")}
@@ -77,6 +79,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </ul>
       </nav>
-    </>
+    </div>
   );
 }
