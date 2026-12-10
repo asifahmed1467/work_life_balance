@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/features/Placeholder";
+import { InfoPage } from "@/components/layout/InfoPage";
 
 export const metadata: Metadata = { title: "Disclaimer" };
 
 export default function Page() {
-  return <Placeholder title="Disclaimer" />;
+  return <InfoPage page="disclaimer" />;
 }
