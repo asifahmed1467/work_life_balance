@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import { Pause, Play } from "lucide-react";
 import { useT } from "@/lib/i18n";
-import { SOUNDS, useAudio } from "./store";
+import { preloadAudio, SOUNDS, useAudio } from "./store";
 
 export function SoundMixer() {
   const t = useT();
@@ -10,6 +11,10 @@ export function SoundMixer() {
   const volumes = useAudio((s) => s.volumes);
   const toggle = useAudio((s) => s.toggle);
   const setVolume = useAudio((s) => s.setVolume);
+
+  useEffect(() => {
+    void preloadAudio();
+  }, []);
 
   return (
     <ul className="flex flex-col gap-3">
@@ -21,6 +26,7 @@ export function SoundMixer() {
             <button
               type="button"
               aria-pressed={on}
+              onPointerDown={() => void preloadAudio()}
               onClick={() => toggle(sound.id)}
               className="flex min-h-12 w-full items-center gap-3 text-left text-base font-semibold"
             >

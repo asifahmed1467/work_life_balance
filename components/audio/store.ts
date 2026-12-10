@@ -4,8 +4,11 @@
  * One audio engine for the whole app. Howls live at module level, so sound keeps
  * playing across client-side navigation. Nothing plays until play/toggle is
  * called from a tap.
+ *
+ * Howler is loaded on demand (see preloadAudio) so pages without sound controls,
+ * such as the landing page, do not ship it.
  */
-import { Howl } from "howler";
+import type { Howl } from "howler";
 import { create } from "zustand";
 
 export const SOUNDS = [
@@ -39,8 +42,30 @@ type AudioState = {
 
 const howls = new Map<SoundId, Howl>();
 let ticker: ReturnType<typeof setInterval> | undefined;
+let howler: typeof import("howler") | undefined;
+let loading: Promise<boolean> | undefined;
+const waiting = new Set<SoundId>(); // tapped before howler arrived
 
-function howlFor(id: SoundId): Howl {
+/**
+ * Fetches howler ahead of the tap. Call it when sound controls appear: iOS only
+ * unlocks audio if the player is created inside the tap itself, so it must
+ * already be here by then. Resolves false if the download failed.
+ */
+export function preloadAudio(): Promise<boolean> {
+  loading ??= import("howler").then(
+    (module) => {
+      howler = module;
+      return true;
+    },
+    () => {
+      loading = undefined; // try again on the next tap
+      return false;
+    },
+  );
+  return loading;
+}
+
+function howlFor({ Howl }: typeof import("howler"), id: SoundId): Howl {
   let howl = howls.get(id);
   if (!howl) {
     howl = new Howl({
@@ -106,6 +131,22 @@ export const useAudio = create<AudioState>((set, get) => {
     ticker = setInterval(tick, 1000);
   };
 
+  const start = (lib: typeof import("howler"), id: SoundId) => {
+    const howl = howlFor(lib, id);
+    howl.off("fade");
+    howl.off("play");
+    if (howl.state() === "loaded" && howl.playing()) {
+      fadeIn(howl, get().volumes[id]);
+    } else {
+      howl.once("play", () => {
+        if (get().playing.includes(id)) fadeIn(howl, get().volumes[id]);
+        else howl.stop();
+      });
+      if (howl.state() === "loaded") howl.volume(0);
+      howl.play();
+    }
+  };
+
   return {
     playing: [],
     volumes: { rain: 0.6, ocean: 0.6, forest: 0.6, "brown-noise": 0.5, piano: 0.5 },
@@ -117,18 +158,16 @@ export const useAudio = create<AudioState>((set, get) => {
       const { playing, endsAt, ending, timerMinutes } = get();
       if (playing.includes(id)) return;
       set({ playing: [...playing, id] });
-      const howl = howlFor(id);
-      howl.off("fade");
-      howl.off("play");
-      if (howl.state() === "loaded" && howl.playing()) {
-        fadeIn(howl, get().volumes[id]);
-      } else {
-        howl.once("play", () => {
-          if (get().playing.includes(id)) fadeIn(howl, get().volumes[id]);
-          else howl.stop();
+      if (howler) {
+        start(howler, id); // synchronous, still inside the tap
+      } else if (!waiting.has(id)) {
+        waiting.add(id);
+        void preloadAudio().then((ok) => {
+          waiting.delete(id);
+          if (!get().playing.includes(id)) return;
+          if (ok && howler) start(howler, id);
+          else get().stop(id);
         });
-        if (howl.state() === "loaded") howl.volume(0);
-        howl.play();
       }
       // Start the countdown with the first sound, or restart it if it was winding down.
       if (!endsAt || ending) {
