@@ -31,7 +31,7 @@ export function MoonPhase({ value, size = 64, label }: MoonPhaseProps) {
       height={size}
       className="shrink-0"
     >
-      <circle cx="50" cy="50" r={R} fill="#1e2a5a" stroke="#a8a3d9" strokeWidth="2" />
+      <circle cx="50" cy="50" r={R} fill="#1e2a5a" />
       {days > 0 && (
         <path key={days} d={litPath(days / 7)} fill="#f5d7a1" className={styles.lit} />
       )}
@@ -40,6 +40,8 @@ export function MoonPhase({ value, size = 64, label }: MoonPhaseProps) {
         <circle cx="42" cy="66" r="6" />
         <circle cx="67" cy="68" r="4" />
       </g>
+      {/* Outline drawn last so the lit limb does not cover it. */}
+      <circle cx="50" cy="50" r={R} fill="none" stroke="#a8a3d9" strokeWidth="2" />
     </svg>
   );
 }

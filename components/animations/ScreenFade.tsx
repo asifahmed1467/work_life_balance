@@ -28,26 +28,31 @@ function Overlay({ duration, onComplete, onCancel }: ScreenFadeProps) {
   const shade = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const completed = useRef(false);
+  // Fixed at mount, so a changed duration continues the fade instead of restarting it from clear.
+  const startedAt = useRef(0);
   const complete = useLatest(onComplete);
   const cancel = useLatest(onCancel);
 
   // Wall-clock based on purpose: a locked phone or hidden tab must still finish,
   // because the page relies on onComplete to stop the sleep audio.
   useEffect(() => {
+    if (!startedAt.current) startedAt.current = Date.now();
     const ms = Math.max(0, duration * 1000);
-    const end = Date.now() + ms;
+    const end = startedAt.current + ms;
+    const elapsed = Math.min(ms, Date.now() - startedAt.current);
     const finish = () => {
       if (completed.current || Date.now() < end) return;
       completed.current = true;
       complete.current?.();
     };
-    const timer = window.setTimeout(finish, ms);
+    const timer = window.setTimeout(finish, ms - elapsed);
     document.addEventListener("visibilitychange", finish);
     const fade = shade.current?.animate?.([{ opacity: 0 }, { opacity: 1 }], {
       duration: ms,
       easing: "ease-in-out",
       fill: "forwards",
     });
+    if (fade) fade.currentTime = elapsed;
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", finish);

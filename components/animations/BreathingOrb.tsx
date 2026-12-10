@@ -77,7 +77,7 @@ export function BreathingOrb({
 
   const expanded = phase === "in" || phase === "hold";
   const duration =
-    phase === "in" ? inhale : phase === "hold" ? hold : phase === "out" ? exhale : 1;
+    phase === "in" ? inhale : phase === "hold" ? hold : phase === "out" ? exhale : phase === "holdOut" ? holdAfter : 1;
   const scale = reduced ? 0.85 : expanded ? 1 : SMALL;
   const transition = {
     duration,
