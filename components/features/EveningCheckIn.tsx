@@ -1,7 +1,7 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { eveningDateKey } from "@/lib/dates";
 import { db, saveEveningCheckIn, type Rating } from "@/lib/db";
@@ -33,8 +33,6 @@ const QUESTIONS: { en: string; bn: string; options: Option[] }[] = [
   },
 ];
 
-const focusOnMount = (node: HTMLHeadingElement | null) => node?.focus({ preventScroll: true });
-
 export function EveningCheckIn() {
   const t = useT();
   const date = eveningDateKey();
@@ -42,6 +40,11 @@ export function EveningCheckIn() {
   const [answers, setAnswers] = useState<number[]>([]);
   const [editing, setEditing] = useState(false);
   const [failed, setFailed] = useState(false);
+  // After a tap, each new view takes focus; opening the page does not move it.
+  const acted = useRef(false);
+  const focusIfActed = useCallback((node: HTMLElement | null) => {
+    if (acted.current) node?.focus({ preventScroll: true });
+  }, []);
 
   if (saved === undefined) return null;
 
@@ -58,6 +61,7 @@ export function EveningCheckIn() {
   };
 
   const answer = (value: number) => {
+    acted.current = true;
     const all = [...answers, value];
     if (all.length === QUESTIONS.length) void submit(all);
     else setAnswers(all);
@@ -66,10 +70,13 @@ export function EveningCheckIn() {
   if (saved && !editing) {
     return (
       <section className="flex flex-col gap-3 text-center">
-        <p role="status" className="text-lg font-semibold">
+        <p key="saved" ref={focusIfActed} tabIndex={-1} role="status" className="text-lg font-semibold outline-none">
           {t("Noted. Thank you for checking in 🌙", "লিখে রাখা হলো। জানানোর জন্য ধন্যবাদ 🌙")}
         </p>
-        <Button variant="ghost" className="min-h-12" onClick={() => setEditing(true)}>
+        <Button variant="ghost" className="min-h-12" onClick={() => {
+            acted.current = true;
+            setEditing(true);
+          }}>
           {t("Change my answers", "উত্তর বদলাই")}
         </Button>
       </section>
@@ -80,10 +87,9 @@ export function EveningCheckIn() {
 
   return (
     <section className="flex flex-col gap-3">
-      {/* Focus follows each new question, but not the first one: opening the page must not jump. */}
       <h2
         key={answers.length}
-        ref={answers.length ? focusOnMount : undefined}
+        ref={focusIfActed}
         tabIndex={-1}
         className="text-center text-xl outline-none"
       >

@@ -55,7 +55,7 @@ export function WeekHeatmap() {
             <li key={key} className="flex flex-col items-center gap-1 text-xs">
               <span className="sr-only">{summary.filter(Boolean).join(", ")}</span>
               <span aria-hidden className="flex h-20 w-full items-end overflow-hidden rounded-lg bg-muted ring-1 ring-border">
-                <span className="w-full bg-primary" style={{ height: `${(q ?? 0) * 20}%` }} />
+                <span className="w-full bg-ring dark:bg-primary" style={{ height: `${(q ?? 0) * 20}%` }} />
               </span>
               <span aria-hidden className="text-lg leading-6">{face?.emoji ?? "·"}</span>
               <span aria-hidden className="font-semibold">{q ? num(q) : "–"}</span>

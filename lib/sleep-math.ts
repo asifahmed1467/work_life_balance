@@ -44,12 +44,29 @@ export function caffeineCutoff(bedtime: string): string | null {
   return bed === null ? null : formatMinutes(bed - CAFFEINE_CUTOFF_HOURS * 60);
 }
 
-/** "23:05" -> "11:05 PM" (or the Bangla equivalent). */
+/** Bangla says which part of the day it is, before the time, instead of AM or PM. */
+function banglaPeriod(hour: number): string {
+  if (hour < 4 || hour >= 20) return "রাত";
+  if (hour < 6) return "ভোর";
+  if (hour < 12) return "সকাল";
+  if (hour < 15) return "দুপুর";
+  if (hour < 18) return "বিকাল";
+  return "সন্ধ্যা";
+}
+
+const banglaDigits = (text: string) => text.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+
+/** "23:05" -> "11:05 PM", or "রাত ১১:০৫" in Bangla. An invalid value is returned unchanged. */
 export function displayTime(value: string, language: "en" | "bn"): string {
   const minutes = parseTime(value);
   if (minutes === null) return value;
-  return new Intl.DateTimeFormat(language === "bn" ? "bn-BD" : "en-US", {
+  const hour = Math.floor(minutes / 60);
+  if (language === "bn") {
+    const clock = `${hour % 12 || 12}:${String(minutes % 60).padStart(2, "0")}`;
+    return `${banglaPeriod(hour)} ${banglaDigits(clock)}`;
+  }
+  return new Intl.DateTimeFormat("en-US", {
     hour: "numeric",
     minute: "2-digit",
-  }).format(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60));
+  }).format(new Date(2000, 0, 1, hour, minutes % 60));
 }

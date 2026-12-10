@@ -45,7 +45,7 @@ export function SoundMixer() {
                 value={Math.round(volumes[sound.id] * 100)}
                 onChange={(e) => setVolume(sound.id, Number(e.target.value) / 100)}
                 aria-label={t(`${sound.en} volume`, `${sound.bn}-এর আওয়াজ`)}
-                className="h-12 w-full accent-primary"
+                className="h-12 w-full accent-ring dark:accent-primary"
               />
             )}
           </li>

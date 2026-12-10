@@ -5,6 +5,7 @@ import { useT } from "@/lib/i18n";
 import { EveningCheckIn } from "./EveningCheckIn";
 import { MorningCheckIn } from "./MorningCheckIn";
 import { Choice, useMounted } from "./shared";
+import { Streak } from "./Streak";
 import { WeekHeatmap } from "./WeekHeatmap";
 
 export function Journal() {
@@ -28,6 +29,7 @@ export function Journal() {
         </Choice>
       </div>
       {tab === "morning" ? <MorningCheckIn /> : <EveningCheckIn />}
+      <Streak />
       <WeekHeatmap />
     </div>
   );

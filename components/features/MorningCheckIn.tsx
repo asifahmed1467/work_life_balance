@@ -1,7 +1,7 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { localDateKey } from "@/lib/dates";
 import { db, upsertSleepLog, type Rating } from "@/lib/db";
@@ -29,6 +29,11 @@ export function MorningCheckIn() {
   const [mood, setMood] = useState<Rating>();
   const [editing, setEditing] = useState(false);
   const [failed, setFailed] = useState(false);
+  // After a tap, each new view takes focus; opening the page does not move it.
+  const acted = useRef(false);
+  const focusIfActed = useCallback((node: HTMLElement | null) => {
+    if (acted.current) node?.focus({ preventScroll: true });
+  }, []);
 
   if (log === undefined) return null;
 
@@ -45,7 +50,7 @@ export function MorningCheckIn() {
   if (log?.quality && !editing) {
     return (
       <section className="flex flex-col gap-3 text-center">
-        <p role="status" className="text-lg font-semibold">
+        <p key="saved" ref={focusIfActed} tabIndex={-1} role="status" className="text-lg font-semibold outline-none">
           {t("Saved. Good morning ☀️", "সেভ হয়েছে। শুভ সকাল ☀️")}
         </p>
         {tips && (
@@ -58,6 +63,7 @@ export function MorningCheckIn() {
           variant="ghost"
           className="min-h-12"
           onClick={() => {
+            acted.current = true;
             setQuality(log.quality);
             setHours(log.hoursSlept ?? 7);
             setMood(log.mood);
@@ -73,13 +79,16 @@ export function MorningCheckIn() {
   if (!quality) {
     return (
       <section aria-labelledby="morning-q" className="flex flex-col gap-4 text-center">
-        <h2 id="morning-q" className="text-xl">{t("How did you sleep?", "ঘুম কেমন হলো?")}</h2>
+        <h2 key="question" ref={focusIfActed} tabIndex={-1} id="morning-q" className="text-xl outline-none">{t("How did you sleep?", "ঘুম কেমন হলো?")}</h2>
         <div className="flex gap-2">
           {SLEEP_FACES.map((face) => (
             <button
               key={face.value}
               type="button"
-              onClick={() => setQuality(face.value)}
+              onClick={() => {
+                acted.current = true;
+                setQuality(face.value);
+              }}
               aria-label={t(face.en, face.bn)}
               className="min-h-16 min-w-0 flex-1 rounded-2xl bg-card text-3xl ring-1 ring-border hover:ring-ring"
             >
@@ -103,7 +112,7 @@ export function MorningCheckIn() {
       >
         {face.emoji} {t(face.en, face.bn)} · {t("change", "বদলান")}
       </button>
-      <h2 id="hours-q" className="text-xl">{t("About how many hours?", "আনুমানিক কত ঘণ্টা?")}</h2>
+      <h2 key="hours" ref={focusIfActed} tabIndex={-1} id="hours-q" className="text-xl outline-none">{t("About how many hours?", "আনুমানিক কত ঘণ্টা?")}</h2>
       <div className="flex items-center gap-4">
         <Button variant="secondary" className="size-14 rounded-full text-2xl" onClick={() => step(-0.5)} aria-label={t("Half an hour less", "আধা ঘণ্টা কম")}>
           −

@@ -4,5 +4,5 @@ import { Placeholder } from "@/components/features/Placeholder";
 export const metadata: Metadata = { title: "Nutrition" };
 
 export default function Page() {
-  return <Placeholder title="Nutrition" />;
+  return <Placeholder title="Nutrition" titleBn="পুষ্টি" />;
 }

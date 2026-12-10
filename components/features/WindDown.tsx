@@ -2,7 +2,7 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BreathingOrb } from "@/components/animations/BreathingOrb";
 import { DayNightBackground } from "@/components/animations/DayNightBackground";
 import { NightSky } from "@/components/animations/NightSky";
@@ -39,8 +39,14 @@ export function WindDown() {
   const [phase, setPhase] = useState<Phase>("start");
   const plan = PLAN[length];
   const profile = useLiveQuery(getProfile);
+  // Coming back to the start screen moves focus to its heading; opening the page does not.
+  const left = useRef(false);
+  const focusOnReturn = useCallback((node: HTMLHeadingElement | null) => {
+    if (left.current) node?.focus({ preventScroll: true });
+  }, []);
 
   const start = (minutes: Length) => {
+    left.current = true;
     setLength(minutes);
     setPhase("breathe");
     // Remembered for insights and the guide; the routine works even if saving fails.
@@ -90,7 +96,9 @@ export function WindDown() {
 
       {phase === "start" && (
         <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-          <h1 className="text-3xl">{t("Let's slow down", "চলুন একটু ধীর হই")}</h1>
+          <h1 ref={focusOnReturn} tabIndex={-1} className="text-3xl outline-none">
+            {t("Let's slow down", "চলুন একটু ধীর হই")}
+          </h1>
           <p className="text-muted-foreground">
             {t("Breathe, set your worries down, drift off.", "শ্বাস নিন, চিন্তা নামিয়ে রাখুন, ঘুমে ভেসে যান।")}
           </p>
@@ -199,7 +207,7 @@ function BrainDump({ onBack, onDone }: { onBack: () => void; onDone: () => void 
   if (view === "help") {
     return (
       <div className="flex flex-col gap-4">
-        <StepHeading>{t("That sounds really hard", "শুনে মনে হচ্ছে খুব কষ্টে আছেন")}</StepHeading>
+        <StepHeading key="help">{t("That sounds really hard", "শুনে মনে হচ্ছে খুব কষ্টে আছেন")}</StepHeading>
         <HelpCard />
         <div className="flex gap-3">
           <Button variant="ghost" className={BACK} onClick={() => setView("write")}>
@@ -216,7 +224,7 @@ function BrainDump({ onBack, onDone }: { onBack: () => void; onDone: () => void 
   if (view === "boat") {
     return (
       <div className="flex flex-1 flex-col justify-center gap-4">
-        <StepHeading>{t("Letting it float away", "ভেসে যেতে দিন")}</StepHeading>
+        <StepHeading key="boat">{t("Letting it float away", "ভেসে যেতে দিন")}</StepHeading>
         <PaperBoat text={text.trim()} onDone={onDone} />
         <div className="flex gap-3">
           <Button variant="ghost" className={BACK} onClick={() => setView("write")}>
@@ -232,7 +240,7 @@ function BrainDump({ onBack, onDone }: { onBack: () => void; onDone: () => void 
 
   return (
     <div className="flex flex-1 flex-col justify-center gap-4">
-      <StepHeading>{t("What's on your mind?", "মাথায় কী ঘুরছে?")}</StepHeading>
+      <StepHeading key="write">{t("What's on your mind?", "মাথায় কী ঘুরছে?")}</StepHeading>
       <p id="dump-note" className="text-center text-sm text-muted-foreground">
         {t(
           "Write tomorrow's worries here, then put them away. Nothing is saved.",
