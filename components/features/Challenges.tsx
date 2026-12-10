@@ -1,7 +1,7 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { MoonPhase } from "@/components/animations/MoonPhase";
 import { Button } from "@/components/ui/button";
 import { CHALLENGES, PHONE_HELP, type Challenge } from "@/content/challenges";
@@ -27,7 +27,8 @@ export function Challenges() {
 
       {PHONE_HELP.map((help) => (
         <details key={help.id} className="rounded-3xl bg-card px-5 ring-1 ring-border">
-          <summary className="flex min-h-14 cursor-pointer items-center font-semibold">{t(...help.title)}</summary>
+          {/* A list item, not flex, so the open/close triangle stays. */}
+          <summary className="min-h-14 cursor-pointer py-4 font-semibold">{t(...help.title)}</summary>
           <ol className="mb-4 flex list-decimal flex-col gap-2 pl-5">
             {help.steps.map((step) => (
               <li key={step[0]}>{t(...step)}</li>
@@ -46,6 +47,14 @@ function ChallengeCard({ challenge, progress }: { challenge: Challenge; progress
   const t = useT();
   const num = useNumber();
   const [failed, setFailed] = useState(false);
+  // "Start" disappears when tapped, so focus moves on to the first day's button.
+  const started = useRef(false);
+  const focusAfterStart = useCallback((node: HTMLButtonElement | null) => {
+    if (!node || !started.current) return;
+    started.current = false;
+    node.focus({ preventScroll: true });
+  }, []);
+  const title = t(...challenge.title);
   const today = localDateKey();
   const days = challenge.tasks.length;
   const { count, doneToday, taskIndex, moon, finished } = challengeState(progress ?? { done: [] }, days, today);
@@ -70,7 +79,14 @@ function ChallengeCard({ challenge, progress }: { challenge: Challenge; progress
       </div>
 
       {!progress ? (
-        <Button className="min-h-14 w-full text-base" onClick={() => save(startChallenge(challenge.id, today))}>
+        <Button
+          className="min-h-14 w-full text-base"
+          aria-label={t(`Start: ${challenge.title[0]}`, `শুরু করি: ${challenge.title[1]}`)}
+          onClick={() => {
+            started.current = true;
+            save(startChallenge(challenge.id, today));
+          }}
+        >
           {t("Start", "শুরু করি")}
         </Button>
       ) : finished && !doneToday ? (
@@ -82,8 +98,9 @@ function ChallengeCard({ challenge, progress }: { challenge: Challenge; progress
             {t(...challenge.tasks[taskIndex])}
           </p>
           <Button
+            ref={focusAfterStart}
             variant={doneToday ? "secondary" : "default"}
-            aria-pressed={doneToday}
+            aria-label={`${doneToday ? t("Done for today", "আজকেরটা হয়েছে") : t("I did it", "করেছি")}: ${title}`}
             className="min-h-14 w-full text-base"
             onClick={() => save(toggleChallengeDay(challenge.id, today))}
           >

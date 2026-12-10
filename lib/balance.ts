@@ -1,5 +1,5 @@
 /** Pure helpers for the balance tools and the nutrition page. */
-import { formatMinutes, parseTime } from "./sleep-math";
+import { banglaDigits, formatMinutes, parseTime } from "./sleep-math";
 
 export const AREAS = [
   { id: "work", en: "Work or study", bn: "কাজ বা পড়া" },
@@ -23,10 +23,11 @@ export function adjustHours(hours: Hours, area: AreaId, delta: number): Hours {
   return { ...hours, [area]: next };
 }
 
-/** "24:59" style countdown, never negative. */
-export function countdown(ms: number): string {
+/** "24:59" style countdown, never negative; Bangla digits for "bn". */
+export function countdown(ms: number, language: "en" | "bn" = "en"): string {
   const seconds = Math.max(0, Math.ceil(ms / 1000));
-  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  const clock = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  return language === "bn" ? banglaDigits(clock) : clock;
 }
 
 /** Suggested meal times from waking and bedtime. Null if either time is invalid. */

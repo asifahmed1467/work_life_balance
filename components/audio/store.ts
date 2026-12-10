@@ -17,6 +17,8 @@ export const SOUNDS = [
   { id: "forest", emoji: "🌲", en: "Forest", bn: "বন" },
   { id: "brown-noise", emoji: "🟤", en: "Brown noise", bn: "ব্রাউন নয়েজ" },
   { id: "piano", emoji: "🎹", en: "Soft piano", bn: "কোমল পিয়ানো" },
+  { id: "fan", emoji: "🌀", en: "Fan", bn: "ফ্যান" },
+  { id: "monsoon", emoji: "⛈️", en: "Monsoon rain", bn: "বর্ষার বৃষ্টি" },
 ] as const;
 
 export type SoundId = (typeof SOUNDS)[number]["id"];
@@ -150,7 +152,7 @@ export const useAudio = create<AudioState>((set, get) => {
 
   return {
     playing: [],
-    volumes: { rain: 0.6, ocean: 0.6, forest: 0.6, "brown-noise": 0.5, piano: 0.5 },
+    volumes: { rain: 0.6, ocean: 0.6, forest: 0.6, "brown-noise": 0.5, piano: 0.5, fan: 0.5, monsoon: 0.6 },
     timerMinutes: null,
     timerChosen: false,
     endsAt: null,

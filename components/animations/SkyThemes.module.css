@@ -1,0 +1,121 @@
+/* Theme layers drawn over the night sky. Overlays only, so a parent gradient (DayNightBackground) still shows. */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Rainy window: a slightly misted pane. */
+.glass {
+  background: linear-gradient(180deg, rgba(30, 42, 90, 0.28), rgba(11, 16, 38, 0.18));
+}
+
+/* Aurora: soft ribbons that drift and brighten very slowly. Gradients only, no blur filter. */
+.ribbon {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  animation:
+    sway 26s ease-in-out infinite alternate,
+    breathe 8s ease-in-out infinite alternate;
+}
+
+.ribbonA {
+  top: 4%;
+  height: 11rem;
+  background: radial-gradient(closest-side, rgba(127, 224, 184, 0.3), rgba(127, 224, 184, 0));
+  transform: rotate(-9deg);
+}
+
+.ribbonB {
+  top: 14%;
+  height: 8rem;
+  background: radial-gradient(closest-side, rgba(111, 199, 217, 0.24), rgba(111, 199, 217, 0));
+  animation-duration: 34s, 7s;
+  animation-direction: alternate-reverse, alternate;
+  transform: rotate(-4deg);
+}
+
+.ribbonC {
+  top: 24%;
+  height: 7rem;
+  background: radial-gradient(closest-side, rgba(168, 163, 217, 0.22), rgba(168, 163, 217, 0));
+  animation-duration: 40s, 6s;
+  transform: rotate(-12deg);
+}
+
+/* Sundarbans: mangrove shoreline, still river and a few fireflies. */
+.shore {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 34vh;
+  max-height: 18rem;
+}
+
+.shimmer {
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #f6eba8;
+  box-shadow: 0 0 6px 2px rgba(246, 235, 168, 0.45);
+  opacity: 0.5;
+  will-change: transform, opacity;
+  animation:
+    hover 8s ease-in-out infinite alternate,
+    glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    translate: -6vw 0;
+    scale: 1 0.9;
+  }
+  to {
+    translate: 6vw 1.5rem;
+    scale: 1 1.1;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hover {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(14px, -18px, 0);
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon,
+  .shimmer,
+  .firefly {
+    animation: none;
+  }
+}

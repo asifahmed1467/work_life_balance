@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { DEFAULT_PROFILE, getProfile, saveProfile } from "@/lib/db";
 import { useLanguage, useT } from "@/lib/i18n";
 import { bedtimesFor, closestToGoal, displayTime } from "@/lib/sleep-math";
+import { BedtimeReminder } from "./BedtimeReminder";
 import { Choice, useNumber } from "./shared";
 
 export function Schedule() {
@@ -86,6 +87,7 @@ export function Schedule() {
       )}
 
       <p role="status" className="text-center font-semibold">{status}</p>
+      <BedtimeReminder bedtime={profile?.targetBedtime} />
       <p className="text-center text-sm text-muted-foreground">
         {t(
           "Includes about 15 minutes to fall asleep. Sleep moves in cycles of roughly 90 minutes; yours may differ, and that's fine.",

@@ -37,6 +37,7 @@ export function Nutrition() {
   const profile = useLiveQuery(getProfile);
   const water = useLiveQuery(async () => (await db.dayLogs.get(today))?.water ?? 0, [today]);
   const [edited, setEdited] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   const bedtime = edited ?? profile?.targetBedtime ?? "23:00";
   const wake = profile?.wakeTime ?? DEFAULT_PROFILE.wakeTime;
@@ -47,8 +48,10 @@ export function Nutrition() {
   const glasses = water ?? 0;
 
   const setWater = (next: number) => {
-    // A failed save leaves the count unchanged, which the person can see.
-    updateDayLog(today, { water: Math.max(0, next) }).catch(() => {});
+    updateDayLog(today, { water: Math.max(0, next) }).then(
+      () => setFailed(false),
+      () => setFailed(true),
+    );
   };
 
   return (
@@ -104,13 +107,20 @@ export function Nutrition() {
           {t(`${glasses} ${glasses === 1 ? "glass" : "glasses"} 💧`, `${num(glasses)} গ্লাস 💧`)}
         </p>
         <div className="flex gap-3">
-          <Button className="min-h-14 flex-1 text-base" onClick={() => setWater(glasses + 1)}>
+          <Button className="h-auto min-h-14 flex-1 shrink text-base whitespace-normal" onClick={() => setWater(glasses + 1)}>
             {t("Add a glass", "এক গ্লাস যোগ করুন")}
           </Button>
-          <Button variant="ghost" className="min-h-14 px-6 text-base" disabled={glasses === 0} onClick={() => setWater(glasses - 1)}>
+          {/* aria-disabled, so focus stays here when the count reaches zero. */}
+          <Button
+            variant="ghost"
+            className="h-auto min-h-14 px-6 text-base aria-disabled:opacity-50"
+            aria-disabled={glasses === 0}
+            onClick={() => setWater(glasses - 1)}
+          >
             {t("Undo", "ফিরিয়ে নিন")}
           </Button>
         </div>
+        {failed && <p role="alert">{t("We couldn't save that on this device.", "এই ডিভাইসে সেভ করা গেল না।")}</p>}
         <p className="text-sm text-muted-foreground">
           {evening
             ? t("It's evening: small sips now, so you don't wake up in the night.", "এখন সন্ধ্যা: অল্প অল্প খান, যাতে রাতে ঘুম না ভাঙে।")

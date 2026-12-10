@@ -48,10 +48,10 @@
 /* Day palette */
 :root {
   --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --series-5: #ee7fac;
+  --series-2: #c9530f;
+  --series-3: #008a6e;
+  --series-4: #9a6a00;
+  --series-5: #c4487a;
   --radius: 1rem;
   --background: #faf7f2;
   --foreground: #0b1026;
@@ -104,7 +104,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   html {
     @apply font-sans;

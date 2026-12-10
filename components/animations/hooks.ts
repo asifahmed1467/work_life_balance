@@ -17,6 +17,12 @@ function subscribeVisibility(onChange: () => void) {
 
 const never = () => () => {};
 
+/** Small screens, few cores or little memory: draw fewer particles at a lower frame rate. Client only. */
+export function isLowPower() {
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  return window.innerWidth < 640 || (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+}
+
 /** False on the server and during hydration, then the real preference. */
 export function useReducedMotion() {
   return useSyncExternalStore(

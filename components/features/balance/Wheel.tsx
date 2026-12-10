@@ -16,14 +16,32 @@ export function Wheel({ today, log }: { today: string; log: DayLog | null }) {
   const t = useT();
   const num = useNumber();
   const [failed, setFailed] = useState(false);
+  // The area last changed, so the live region speaks after a tap and not on load.
+  const [changed, setChanged] = useState<(typeof AREAS)[number]["id"]>();
   const hours = log?.hours ?? NO_HOURS;
   const total = totalHours(hours);
 
   const change = (area: (typeof AREAS)[number]["id"], delta: number) =>
     updateDayLog(today, { hours: adjustHours(hours, area, delta) }).then(
-      () => setFailed(false),
+      () => {
+        setFailed(false);
+        setChanged(area);
+      },
       () => setFailed(true),
     );
+
+  const full = total >= 24;
+  const fullNote = t(
+    "All 24 hours are placed. Take one away to add elsewhere.",
+    "২৪ ঘণ্টাই ভাগ হয়ে গেছে। অন্য কোথাও যোগ করতে হলে কোনোটা থেকে কমান।",
+  );
+  const area = AREAS.find((a) => a.id === changed);
+  const spoken = area
+    ? t(
+        `${area.en}: ${hours[area.id]} ${hours[area.id] === 1 ? "hour" : "hours"}. ${total} of 24 hours.`,
+        `${area.bn}: ${num(hours[area.id])} ঘণ্টা। ২৪ ঘণ্টার মধ্যে ${num(total)}।`,
+      )
+    : "";
 
   const slices = AREAS.map((area, i) => {
     const before = AREAS.slice(0, i).reduce((sum, a) => sum + hours[a.id], 0);
@@ -69,8 +87,8 @@ export function Wheel({ today, log }: { today: string; log: DayLog | null }) {
             <span className="flex-1">{t(s.en, s.bn)}</span>
             <Button
               variant="secondary"
-              className="size-12"
-              disabled={hours[s.id] === 0}
+              className="size-12 aria-disabled:opacity-50"
+              aria-disabled={hours[s.id] === 0}
               aria-label={t(`One hour less: ${s.en}`, `এক ঘণ্টা কমান: ${s.bn}`)}
               onClick={() => change(s.id, -1)}
             >
@@ -82,8 +100,8 @@ export function Wheel({ today, log }: { today: string; log: DayLog | null }) {
             </span>
             <Button
               variant="secondary"
-              className="size-12"
-              disabled={total >= 24}
+              className="size-12 aria-disabled:opacity-50"
+              aria-disabled={full}
               aria-label={t(`One hour more: ${s.en}`, `এক ঘণ্টা বাড়ান: ${s.bn}`)}
               onClick={() => change(s.id, 1)}
             >
@@ -92,6 +110,11 @@ export function Wheel({ today, log }: { today: string; log: DayLog | null }) {
           </li>
         ))}
       </ul>
+      <p role="status" className="sr-only">
+        {spoken}
+        {area && full && ` ${fullNote}`}
+      </p>
+      {full && <p className="text-center text-sm font-semibold">{fullNote}</p>}
       <p className="text-center text-sm text-muted-foreground">
         {t("There's no perfect split. Just notice where the day went.", "নিখুঁত ভাগ বলে কিছু নেই। শুধু খেয়াল করুন দিনটা কোথায় গেল।")}
       </p>

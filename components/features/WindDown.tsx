@@ -3,6 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BodyScan } from "@/components/animations/BodyScan";
 import { BreathingOrb } from "@/components/animations/BreathingOrb";
 import { DayNightBackground } from "@/components/animations/DayNightBackground";
 import { NightSky } from "@/components/animations/NightSky";
@@ -13,6 +14,7 @@ import { SoundMixer } from "@/components/audio/SoundMixer";
 import { useAudio } from "@/components/audio/store";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { BODY_REGIONS, scanPosition } from "@/lib/body-scan";
 import { getProfile, markWindDownUsed } from "@/lib/db";
 import { useT } from "@/lib/i18n";
 import { detectDistress } from "@/lib/safety";
@@ -20,13 +22,13 @@ import { HelpCard } from "./HelpCard";
 import { StepHeading, useNumber } from "./shared";
 
 type Length = 5 | 10;
-type Phase = "start" | "breathe" | "dump" | "sound" | "fade" | "done";
+type Phase = "start" | "breathe" | "scan" | "dump" | "sound" | "fade" | "done";
 
 const PLAN: Record<Length, { breatheMinutes: number; fadeSeconds: number; timerMinutes: number }> = {
   5: { breatheMinutes: 2, fadeSeconds: 60, timerMinutes: 15 },
   10: { breatheMinutes: 4, fadeSeconds: 180, timerMinutes: 30 },
 };
-const STEPS: Phase[] = ["breathe", "dump", "sound", "fade"];
+const STEPS: Phase[] = ["breathe", "scan", "dump", "sound", "fade"];
 const BIG = "min-h-14 w-full text-base";
 const QUIET = "min-h-12 w-full";
 const BACK = "min-h-14 px-6 text-base";
@@ -37,6 +39,7 @@ export function WindDown() {
   const num = useNumber();
   const [length, setLength] = useState<Length>(5);
   const [phase, setPhase] = useState<Phase>("start");
+  const [guide, setGuide] = useState(true); // body-scan text, shown or hidden by choice
   const plan = PLAN[length];
   const profile = useLiveQuery(getProfile);
   // Coming back to the start screen moves focus to its heading; opening the page does not.
@@ -69,7 +72,7 @@ export function WindDown() {
 
   useEffect(() => {
     if (phase !== "breathe") return;
-    const id = window.setTimeout(() => setPhase("dump"), plan.breatheMinutes * 60_000);
+    const id = window.setTimeout(() => setPhase("scan"), plan.breatheMinutes * 60_000);
     return () => window.clearTimeout(id);
   }, [phase, plan.breatheMinutes]);
 
@@ -84,7 +87,7 @@ export function WindDown() {
       {stepNumber > 0 && (
         <div className="flex flex-col items-center gap-2">
           <p className="text-sm text-muted-foreground">
-            {t(`Step ${stepNumber} of 4`, `ধাপ ${num(stepNumber)} / ${num(4)}`)}
+            {t(`Step ${stepNumber} of ${STEPS.length}`, `ধাপ ${num(stepNumber)} / ${num(STEPS.length)}`)}
           </p>
           <div aria-hidden className="flex w-40 gap-1.5">
             {STEPS.map((step, i) => (
@@ -133,14 +136,24 @@ export function WindDown() {
             <Button variant="ghost" className={BACK} onClick={() => setPhase("start")}>
               {t("Back", "পিছনে")}
             </Button>
-            <Button variant="secondary" className={NEXT} onClick={() => setPhase("dump")}>
+            <Button variant="secondary" className={NEXT} onClick={() => setPhase("scan")}>
               {t("Next", "পরের ধাপ")}
             </Button>
           </div>
         </div>
       )}
 
-      {phase === "dump" && <BrainDump onBack={() => setPhase("breathe")} onDone={toSound} />}
+      {phase === "scan" && (
+        <BodyScanStep
+          length={length}
+          guide={guide}
+          onToggleGuide={() => setGuide((shown) => !shown)}
+          onBack={() => setPhase("breathe")}
+          onDone={() => setPhase("dump")}
+        />
+      )}
+
+      {phase === "dump" && <BrainDump onBack={() => setPhase("scan")} onDone={toSound} />}
 
       {phase === "sound" && (
         <>
@@ -186,6 +199,63 @@ export function WindDown() {
         onComplete={fadeOutSound}
         onCancel={() => setPhase("done")}
       />
+    </div>
+  );
+}
+
+/** Moves from head to feet on its own, then on to the next step. */
+function BodyScanStep({
+  length,
+  guide,
+  onToggleGuide,
+  onBack,
+  onDone,
+}: {
+  length: Length;
+  guide: boolean;
+  onToggleGuide: () => void;
+  onBack: () => void;
+  onDone: () => void;
+}) {
+  const t = useT();
+  const [startedAt] = useState(() => Date.now());
+  const [region, setRegion] = useState(0);
+  const done = useRef(onDone);
+  useEffect(() => {
+    done.current = onDone;
+  });
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const position = scanPosition(Date.now() - startedAt, length);
+      if (position.done) done.current();
+      else setRegion(position.region);
+    }, 500);
+    return () => window.clearInterval(id);
+  }, [startedAt, length]);
+
+  const part = BODY_REGIONS[region];
+
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
+      <StepHeading>{t("Relax from head to toe", "মাথা থেকে পা পর্যন্ত শরীর ছেড়ে দিন")}</StepHeading>
+      <BodyScan region={region} running />
+      {/* The part of the body is always announced; the words are shown only if wanted. */}
+      <div aria-live="polite" aria-atomic className={guide ? "flex min-h-28 flex-col gap-2" : "sr-only"}>
+        <p className="text-lg font-semibold">{t(part.en, part.bn)}</p>
+        {guide && <p className="text-muted-foreground">{t(part.cueEn, part.cueBn)}</p>}
+      </div>
+      <Button variant="ghost" className={QUIET} onClick={onToggleGuide}>
+        {guide ? t("Hide the words", "লেখা লুকান") : t("Show the words", "লেখা দেখান")}
+      </Button>
+      <div className="flex w-full gap-3">
+        <Button variant="ghost" className={BACK} onClick={onBack}>
+          {t("Back", "পিছনে")}
+        </Button>
+        <Button variant="secondary" className={NEXT} onClick={onDone}>
+          {t("Skip", "এড়িয়ে যান")}
+        </Button>
+      </div>
     </div>
   );
 }

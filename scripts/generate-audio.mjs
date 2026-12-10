@@ -1,5 +1,5 @@
 // Synthesises the placeholder sleep sounds, so there is nothing to license.
-// Usage: node scripts/generate-audio.mjs
+// Usage: node scripts/generate-audio.mjs [name ...]   (no names: write every file)
 // Every file loops seamlessly: noise beds are crossfaded tail-into-head, and
 // events (drops, birds, notes) wrap around the end of the buffer.
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -124,6 +124,46 @@ const sounds = {
     });
     return out;
   },
+
+  fan() {
+    const out = bed(10, () => {
+      const lp = lowpass(900);
+      const lp2 = lowpass(1600);
+      const brown = brownNoise();
+      return () => lp2(lp(noise())) * 0.8 + brown() * 1.2;
+    });
+    // Whole numbers of cycles repeat exactly in a 10 s loop, so the seam stays silent.
+    return out.map((x, i) => {
+      const t = i / RATE;
+      const blades = 1 + 0.09 * Math.sin(TAU * 7 * t) + 0.04 * Math.sin(TAU * 0.3 * t);
+      return x * blades + 0.025 * Math.sin(TAU * 100 * t) + 0.012 * Math.sin(TAU * 200 * t);
+    });
+  },
+
+  monsoon() {
+    const seconds = 14;
+    const out = bed(seconds, () => {
+      const lp = lowpass(5000);
+      const hp = lowpass(250);
+      const brown = brownNoise();
+      return () => {
+        const x = lp(noise());
+        return x - hp(x) + brown() * 0.5;
+      };
+    });
+    // Gusts: the downpour swells twice per loop.
+    for (let i = 0; i < out.length; i++) out[i] *= 0.85 + 0.15 * Math.sin((TAU * 2 * i) / out.length);
+    for (let d = 0; d < 1800; d++) { // heavy drops
+      const f = 500 + random() * 2500;
+      const amp = 0.02 + random() ** 3 * 0.2;
+      addEvent(out, random() * seconds, 0.025, (t) => amp * Math.exp(-t * 220) * Math.sin(TAU * f * t));
+    }
+    // One soft, far-off roll of thunder.
+    const brown = brownNoise();
+    const muffle = lowpass(160);
+    addEvent(out, 5, 6, (t) => muffle(brown()) * 2.2 * Math.sin((Math.PI * t) / 6) ** 2);
+    return out;
+  },
 };
 
 function writeWav(name, samples) {
@@ -152,4 +192,8 @@ function writeWav(name, samples) {
 }
 
 mkdirSync(OUT, { recursive: true });
-for (const [name, make] of Object.entries(sounds)) writeWav(name, make());
+const wanted = process.argv.slice(2);
+for (const [name, make] of Object.entries(sounds)) {
+  const samples = make(); // always made, so the random sequence matches a full run
+  if (wanted.length === 0 || wanted.includes(name)) writeWav(name, samples);
+}

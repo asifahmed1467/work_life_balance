@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { BookOpen, House, MessageCircle, Moon, Scale, Settings } from "lucide-react";
+import { BookOpen, House, Menu, MessageCircle, Moon, Settings } from "lucide-react";
 import { NowPlayingBar } from "@/components/audio/NowPlayingBar";
 import { preloadAudio } from "@/components/audio/store";
+import { BackgroundTasks } from "@/components/features/BackgroundTasks";
 import { useRestoreLanguage, useT } from "@/lib/i18n";
 import { isNight, THEME_KEY, type ThemeChoice } from "@/lib/theme";
 
@@ -14,7 +15,7 @@ const NAV = [
   { href: "/sleep", icon: Moon, en: "Sleep", bn: "ঘুম" },
   { href: "/journal", icon: BookOpen, en: "Journal", bn: "ডায়েরি" },
   { href: "/guide", icon: MessageCircle, en: "Guide", bn: "গাইড" },
-  { href: "/balance", icon: Scale, en: "Balance", bn: "ভারসাম্য" },
+  { href: "/more", icon: Menu, en: "More", bn: "আরও" },
 ] as const;
 
 function useAutoTheme() {
@@ -71,6 +72,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main className="relative mx-auto flex min-h-dvh w-full max-w-xl flex-col px-4 pt-14 pb-28">
         {children}
         <NowPlayingBar />
+        <BackgroundTasks />
       </main>
       <nav
         aria-label={t("Main", "প্রধান")}
@@ -81,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             const active =
               href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(href) || (href === "/balance" && /^\/(nutrition|challenges|learn)/.test(pathname));
+                : pathname.startsWith(href) || (href === "/more" && /^\/(balance|nutrition|challenges|learn|about)/.test(pathname));
             return (
               <li key={href} className="flex-1">
                 <Link

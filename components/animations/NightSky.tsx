@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { usePageHidden, useReducedMotion } from "./hooks";
 import styles from "./NightSky.module.css";
+import { SkyThemeLayer } from "./SkyThemeLayer";
+import { useSkyTheme } from "./skyTheme";
 
 /** Fixed, decorative, full-viewport background (sits behind page content). */
 export type NightSkyProps = { className?: string };
@@ -21,11 +23,14 @@ const STARS = Array.from({ length: 36 }, (_, i) => ({
 export function NightSky({ className }: NightSkyProps) {
   const reduced = useReducedMotion();
   const hidden = usePageHidden();
+  // Chosen in ThemePicker; updates live in this tab and others.
+  const theme = useSkyTheme();
 
   return (
     <div
       aria-hidden
       data-paused={hidden}
+      data-theme={theme}
       className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden ${styles.sky} ${className ?? ""}`}
     >
       <svg className="absolute inset-0 size-full" fill="#f1effa">
@@ -44,7 +49,9 @@ export function NightSky({ className }: NightSkyProps) {
       <div className={`${styles.cloud} ${styles.cloudNear}`} />
       <div className={`${styles.cloud} ${styles.cloudLow}`} />
 
-      {!reduced && (
+      <SkyThemeLayer theme={theme} />
+
+      {!reduced && theme !== "rain" && theme !== "sundarbans" && (
         <>
           <span className={styles.shooting} />
           <span className={`${styles.shooting} ${styles.shootingLate}`} />

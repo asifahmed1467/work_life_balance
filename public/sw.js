@@ -1,8 +1,8 @@
 // Offline support for Unwind (plan.md 5.12). Registered in production builds only.
 // The page registers "sw.js?v=<build id>", so each deploy gets its own cache.
 const CACHE = `unwind-${new URL(self.location.href).searchParams.get("v") ?? "dev"}`;
-const PAGES = ["/", "/sleep", "/sleep/sounds", "/sleep/schedule", "/journal", "/guide", "/balance", "/nutrition", "/challenges", "/learn", "/learn/reels-and-sleep", "/learn/blue-light", "/learn/how-much-sleep", "/learn/night-anxiety", "/learn/cha-and-coffee", "/onboarding", "/profile", "/about", "/privacy", "/disclaimer"];
-const AUDIO = ["rain", "ocean", "forest", "brown-noise", "piano"].map((n) => `/audio/${n}.wav`);
+const PAGES = ["/", "/sleep", "/sleep/sounds", "/sleep/schedule", "/journal", "/guide", "/more", "/balance", "/nutrition", "/challenges", "/learn", "/learn/reels-and-sleep", "/learn/blue-light", "/learn/how-much-sleep", "/learn/night-anxiety", "/learn/cha-and-coffee", "/onboarding", "/profile", "/about", "/privacy", "/disclaimer"];
+const AUDIO = ["rain", "ocean", "forest", "brown-noise", "piano", "fan", "monsoon"].map((n) => `/audio/${n}.wav`);
 
 // Cache each page together with the scripts, styles and fonts it names, so it can run offline.
 async function precachePage(cache, path) {
@@ -77,5 +77,15 @@ self.addEventListener("fetch", (event) => {
       if (request.mode === "navigate" && url.pathname !== "/") return Response.redirect("/");
       return Response.error();
     }),
+  );
+});
+
+// Tapping a reminder or timer notification brings Unwind back.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then(([client]) => (client ? client.focus() : self.clients.openWindow(event.notification.data?.url ?? "/"))),
   );
 });

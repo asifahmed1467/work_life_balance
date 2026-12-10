@@ -1,0 +1,44 @@
+.figure {
+  /* A parent may lower the cap with --bodyscan-cap, as the landing page does with --orb-cap. */
+  height: var(--bodyscan-cap, min(28svh, 18rem));
+  min-height: 7rem;
+  aspect-ratio: 120 / 300;
+}
+
+/* Glides from region to region. */
+.spot {
+  transition: transform 2.8s ease-in-out;
+}
+
+/* Reduced motion: no gliding, the highlight fades in place instead. */
+.fade {
+  transition: opacity 1.6s ease-in-out;
+}
+
+.breath {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.figure[data-paused="true"] .breath {
+  animation-play-state: paused;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot {
+    transition: none;
+  }
+  .breath {
+    animation: none;
+    opacity: 0.85;
+  }
+}

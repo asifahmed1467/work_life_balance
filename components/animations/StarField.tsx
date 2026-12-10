@@ -4,6 +4,7 @@ import type { Engine, ISourceOptions } from "@tsparticles/engine";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { memo, useEffect, useId, useState } from "react";
+import { isLowPower } from "./hooks";
 
 let engineReady: Promise<void> | null = null;
 
@@ -12,11 +13,6 @@ function loadEngine() {
     await loadSlim(engine);
   });
   return engineReady;
-}
-
-function isLowPower() {
-  const nav = navigator as Navigator & { deviceMemory?: number };
-  return window.innerWidth < 640 || (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
 }
 
 function starOptions(low: boolean): ISourceOptions {

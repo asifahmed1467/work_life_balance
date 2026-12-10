@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { updateDayLog, type DayLog } from "@/lib/db";
 import { useT } from "@/lib/i18n";
@@ -17,6 +17,13 @@ export function Shutdown({ today, log }: { today: string; log: DayLog | null }) 
   const [checked, setChecked] = useState<number[]>([]);
   const [failed, setFailed] = useState(false);
   const done = log?.shutdownDone ?? false;
+  // When a tap swaps the view, focus follows it; opening the page does not move focus.
+  const swapped = useRef(false);
+  const focusAfterSwap = useCallback((node: HTMLElement | null) => {
+    if (!node || !swapped.current) return;
+    swapped.current = false;
+    node.focus({ preventScroll: true });
+  }, []);
 
   const save = (shutdownDone: boolean) =>
     updateDayLog(today, { shutdownDone }).then(
@@ -27,7 +34,10 @@ export function Shutdown({ today, log }: { today: string; log: DayLog | null }) 
   const toggle = (step: number) => {
     const next = checked.includes(step) ? checked.filter((s) => s !== step) : [...checked, step];
     setChecked(next);
-    if (next.length === STEPS.length) save(true);
+    if (next.length === STEPS.length) {
+      swapped.current = true;
+      save(true);
+    }
   };
 
   return (
@@ -37,13 +47,14 @@ export function Shutdown({ today, log }: { today: string; log: DayLog | null }) 
       {done ? (
         <div className="flex flex-col items-center gap-3 text-center duration-1000 motion-safe:animate-in motion-safe:fade-in">
           <span aria-hidden className="text-5xl">🌇</span>
-          <p role="status" className="font-semibold">
+          <p ref={focusAfterSwap} tabIndex={-1} role="status" className="font-semibold outline-none">
             {t("Day complete. The rest can wait for tomorrow.", "আজকের কাজ শেষ। বাকিটা কালকের জন্য থাক।")}
           </p>
           <Button
             variant="ghost"
             className="min-h-12 w-full"
             onClick={() => {
+              swapped.current = true;
               setChecked([]);
               save(false);
             }}
@@ -53,7 +64,7 @@ export function Shutdown({ today, log }: { today: string; log: DayLog | null }) 
         </div>
       ) : (
         STEPS.map(([en, bn], i) => (
-          <Choice key={en} selected={checked.includes(i)} onClick={() => toggle(i)} className="text-left">
+          <Choice key={en} ref={i === 0 ? focusAfterSwap : undefined} selected={checked.includes(i)} onClick={() => toggle(i)} className="text-left">
             <span aria-hidden>{checked.includes(i) ? "✓ " : "○ "}</span>
             {t(en, bn)}
           </Choice>

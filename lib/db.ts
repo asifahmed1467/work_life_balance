@@ -2,6 +2,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import type { Hours } from "./balance";
 import { eveningDateKey, wakeDateKey } from "./dates";
+import { allPrefs, clearPrefs } from "./preferences";
 
 export type MainStruggle = "scrolling" | "stress" | "work" | "diet";
 export type WorkType = "student" | "office" | "remote" | "shift";
@@ -148,6 +149,7 @@ export type DataExport = {
   moodLogs: MoodLog[];
   dayLogs: DayLog[];
   challenges: ChallengeProgress[];
+  preferences: Record<string, string>; // reminder, focus timer and sky theme choices
 };
 
 /** Everything stored about the user, ready for JSON.stringify. */
@@ -161,12 +163,14 @@ export async function exportAllData(): Promise<DataExport> {
     moodLogs: await db.moodLogs.toArray(),
     dayLogs: await db.dayLogs.toArray(),
     challenges: await db.challenges.toArray(),
+    preferences: allPrefs(),
   }));
 }
 
-/** Empties every table. Language and theme preferences (localStorage) are not touched. */
+/** Empties every table and removes the preferences above. Language and day/night theme are kept. */
 export async function deleteAllData(): Promise<void> {
   await db.transaction("rw", db.tables, async () => {
     await Promise.all(db.tables.map((table) => table.clear()));
   });
+  clearPrefs();
 }

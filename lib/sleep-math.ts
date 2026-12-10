@@ -54,7 +54,7 @@ function banglaPeriod(hour: number): string {
   return "সন্ধ্যা";
 }
 
-const banglaDigits = (text: string) => text.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+export const banglaDigits = (text: string) => text.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
 
 /** "23:05" -> "11:05 PM", or "রাত ১১:০৫" in Bangla. An invalid value is returned unchanged. */
 export function displayTime(value: string, language: "en" | "bn"): string {
