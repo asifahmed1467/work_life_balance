@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { DEFAULT_PROFILE, getProfile, saveProfile, type MainStruggle, type WorkType } from "@/lib/db";
 import { useLanguage, useT, type Language } from "@/lib/i18n";
-import { parseTime } from "@/lib/sleep-math";
+import { bedtimesFor, caffeineCutoff, closestToGoal, displayTime, parseTime } from "@/lib/sleep-math";
 import { Choice, StepHeading, useNumber } from "./shared";
 
 const GOALS = [7, 7.5, 8, 9];
@@ -49,6 +49,8 @@ export function Onboarding() {
       await saveProfile({
         language: choice,
         ...(parseTime(wake) !== null && { wakeTime: wake }),
+        // A bedtime picked for a different wake time no longer applies.
+        ...(profile && parseTime(wake) !== null && wake !== profile.wakeTime && { targetBedtime: undefined }),
         ...(goal && { sleepGoalHours: goal }),
         ...(struggle && { mainStruggle: struggle }),
         ...(work && { workType: work }),
@@ -60,10 +62,27 @@ export function Onboarding() {
   };
 
   if (step === TOTAL) {
+    const plan = closestToGoal(
+      bedtimesFor(wake),
+      goal ?? profile?.sleepGoalHours ?? DEFAULT_PROFILE.sleepGoalHours,
+    );
+    const cutoff = plan && caffeineCutoff(plan.time);
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
         <span aria-hidden className="text-5xl">🌙</span>
         <StepHeading>{t("All set. Nice to meet you.", "সব ঠিক আছে। পরিচিত হয়ে ভালো লাগল।")}</StepHeading>
+        {plan && cutoff && (
+          <dl className="grid w-full grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-card p-4 text-card-foreground ring-1 ring-border">
+              <dt className="text-sm text-muted-foreground">{t("Suggested bedtime", "ঘুমাতে যাওয়ার সময়")}</dt>
+              <dd className="text-2xl font-semibold">{displayTime(plan.time, language)}</dd>
+            </div>
+            <div className="rounded-2xl bg-card p-4 text-card-foreground ring-1 ring-border">
+              <dt className="text-sm text-muted-foreground">{t("Last tea or coffee", "শেষ চা বা কফি")}</dt>
+              <dd className="text-2xl font-semibold">{displayTime(cutoff, language)}</dd>
+            </div>
+          </dl>
+        )}
         <p className="text-muted-foreground">
           {failed
             ? t("We couldn't save on this device, but you can still use everything.", "এই ডিভাইসে সেভ করা গেল না, তবে সবকিছু ব্যবহার করতে পারবেন।")

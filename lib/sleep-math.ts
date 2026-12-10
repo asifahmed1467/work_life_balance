@@ -1,5 +1,6 @@
 export const CYCLE_MINUTES = 90;
 export const FALL_ASLEEP_MINUTES = 15;
+export const CAFFEINE_CUTOFF_HOURS = 8;
 const DAY = 24 * 60;
 
 export type Bedtime = {
@@ -35,6 +36,12 @@ export function closestToGoal(options: Bedtime[], goalHours: number): Bedtime | 
   return [...options].sort(
     (a, b) => Math.abs(a.sleepHours - goalHours) - Math.abs(b.sleepHours - goalHours),
   )[0];
+}
+
+/** Latest time for tea or coffee: about 8 hours before bed. Null for an invalid bedtime. */
+export function caffeineCutoff(bedtime: string): string | null {
+  const bed = parseTime(bedtime);
+  return bed === null ? null : formatMinutes(bed - CAFFEINE_CUTOFF_HOURS * 60);
 }
 
 /** "23:05" -> "11:05 PM" (or the Bangla equivalent). */

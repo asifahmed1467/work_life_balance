@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bedtimesFor, closestToGoal, formatMinutes, parseTime } from "@/lib/sleep-math";
+import { bedtimesFor, caffeineCutoff, closestToGoal, formatMinutes, parseTime } from "@/lib/sleep-math";
 
 describe("bedtimesFor", () => {
   it("subtracts whole cycles plus 15 minutes", () => {
@@ -28,6 +28,12 @@ describe("helpers", () => {
     expect(parseTime("7:60")).toBeNull();
     expect(formatMinutes(-15)).toBe("23:45");
     expect(formatMinutes(1440)).toBe("00:00");
+  });
+
+  it("puts the caffeine cutoff 8 hours before bed, across midnight", () => {
+    expect(caffeineCutoff("23:15")).toBe("15:15");
+    expect(caffeineCutoff("00:45")).toBe("16:45");
+    expect(caffeineCutoff("")).toBeNull();
   });
 
   it("picks the option closest to the goal", () => {
