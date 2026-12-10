@@ -1,0 +1,12 @@
+.lit {
+  animation: rise 2s ease-in-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}

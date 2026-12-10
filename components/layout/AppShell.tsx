@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Link
         href="/profile"
         aria-label={t("Settings", "সেটিংস")}
-        className="fixed top-2 right-2 z-30 flex size-12 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
+        className="fixed top-2 right-2 z-30 flex size-12 items-center justify-center rounded-full bg-background/80 text-muted-foreground backdrop-blur hover:text-foreground"
       >
         <Settings aria-hidden className="size-6" />
       </Link>

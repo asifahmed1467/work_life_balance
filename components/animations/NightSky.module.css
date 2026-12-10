@@ -1,0 +1,140 @@
+.sky {
+  background: linear-gradient(180deg, #0b1026 0%, #111a3d 55%, #1e2a5a 100%);
+}
+
+.sky[data-paused="true"] * {
+  animation-play-state: paused;
+}
+
+.moon {
+  position: absolute;
+  top: 0.75rem;
+  left: 1.25rem;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+@media (min-width: 640px) {
+  .moon {
+    top: 12%;
+    left: 15%;
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
+
+.halo,
+.disc {
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.halo {
+  inset: -90%;
+  background: radial-gradient(closest-side, rgba(245, 215, 161, 0.42), rgba(245, 215, 161, 0) 100%);
+  animation: glow 7s ease-in-out infinite alternate;
+}
+
+.disc {
+  inset: 0;
+  background:
+    radial-gradient(circle at 62% 38%, rgba(168, 136, 90, 0.28) 0 11%, transparent 13%),
+    radial-gradient(circle at 38% 66%, rgba(168, 136, 90, 0.22) 0 8%, transparent 10%),
+    radial-gradient(circle at 68% 70%, rgba(168, 136, 90, 0.18) 0 5%, transparent 7%),
+    radial-gradient(circle at 36% 34%, #fff3d6, #f5d7a1 65%, #e6c286);
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+.cloudFar {
+  top: 12%;
+  left: -15%;
+  width: 75vw;
+  height: 9rem;
+  background: radial-gradient(closest-side, rgba(168, 163, 217, 0.13), transparent);
+}
+
+.cloudNear {
+  top: 56%;
+  left: 40%;
+  width: 85vw;
+  height: 11rem;
+  background: radial-gradient(closest-side, rgba(168, 163, 217, 0.16), transparent);
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+
+.cloudLow {
+  bottom: -3rem;
+  left: -10%;
+  width: 120vw;
+  height: 14rem;
+  background: radial-gradient(closest-side, rgba(88, 100, 170, 0.28), transparent);
+  animation-duration: 55s;
+}
+
+.shooting {
+  position: absolute;
+  top: 9%;
+  left: 52%;
+  width: 6rem;
+  height: 2px;
+  border-radius: 9999px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #f1effa);
+  animation: shoot 17s ease-in-out 5s infinite;
+}
+
+.shootingLate {
+  top: 24%;
+  left: 8%;
+  animation-duration: 29s;
+  animation-delay: 14s;
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-12vw, 0, 0);
+  }
+  to {
+    transform: translate3d(12vw, 0, 0);
+  }
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: rotate(24deg) translateX(0);
+  }
+  3% {
+    opacity: 0.75;
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: rotate(24deg) translateX(16rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .cloud {
+    animation: none;
+  }
+}

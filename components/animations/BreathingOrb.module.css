@@ -1,0 +1,34 @@
+.glow,
+.core {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+}
+
+.glow {
+  inset: -18%;
+  background: radial-gradient(
+    closest-side,
+    rgba(168, 163, 217, 0.7) 55%,
+    rgba(168, 163, 217, 0.22) 75%,
+    rgba(168, 163, 217, 0) 100%
+  );
+}
+
+.core {
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #fdf0d0 0%, #f5d7a1 35%, #c9bfe0 70%, #a8a3d9 100%);
+}
+
+.label {
+  animation: label-in 0.8s ease-in-out;
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,147 @@
+.scene {
+  background: linear-gradient(180deg, #0b1026 0%, #1e2a5a 100%);
+}
+
+.scene[data-paused="true"] * {
+  animation-play-state: paused;
+}
+
+.note {
+  width: 100%;
+  max-width: 16rem;
+  min-height: 7rem;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #faf7f2;
+  color: #0b1026;
+  text-align: center;
+  animation: settle 1.2s ease-in-out;
+  transition: opacity 2s ease-in-out;
+}
+
+.folding {
+  animation: fold 1.8s ease-in-out forwards;
+}
+
+.voyage {
+  position: absolute;
+  bottom: 2rem;
+  left: calc(50% - 3.5rem);
+  width: 7rem;
+  transition: opacity 2s ease-in-out;
+}
+
+.unseen {
+  opacity: 0;
+}
+
+.dimmed {
+  opacity: 0;
+}
+
+.appearing {
+  animation: appear 1.8s ease-in-out both;
+}
+
+.sailing {
+  animation: sail 5s ease-in-out forwards;
+}
+
+.bob {
+  animation: bob 4s ease-in-out infinite alternate;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+}
+
+.waveBack {
+  height: 4.5rem;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.waveFront {
+  height: 3.5rem;
+  animation: sway 5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* The sheet creases in half, then draws down into the boat. */
+@keyframes fold {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(1.5rem) scale(0.9, 0.5);
+  }
+  70% {
+    opacity: 0.9;
+    transform: translateY(4rem) scale(0.45, 0.4) rotate(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(6.5rem) scale(0.3, 0.2);
+  }
+}
+
+@keyframes appear {
+  0%,
+  50% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sail {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(9rem, -1.75rem, 0) scale(0.35);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(3px) rotate(3deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note,
+  .wave {
+    animation: none;
+  }
+}

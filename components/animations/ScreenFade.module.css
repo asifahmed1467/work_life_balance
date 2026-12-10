@@ -1,0 +1,19 @@
+/* Shows how to wake the screen, then leaves it dark. */
+.hint {
+  opacity: 0;
+  animation: hint 8s ease-in-out;
+}
+
+@keyframes hint {
+  20%,
+  60% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    opacity: 0.35;
+    animation: none;
+  }
+}
