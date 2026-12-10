@@ -32,11 +32,21 @@ function useAutoTheme() {
   }, []);
 }
 
+function useServiceWorker() {
+  useEffect(() => {
+    // Not in development: cached files would hide live edits.
+    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  }, []);
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const t = useT();
   useAutoTheme();
   useRestoreLanguage();
+  useServiceWorker();
   // Home and the wind-down are night scenes at any hour, so the nav and settings icon match them.
   const nightScene = pathname === "/" || pathname === "/sleep";
 
