@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/features/Placeholder";
+import { Balance } from "@/components/features/Balance";
 
 export const metadata: Metadata = { title: "Balance" };
 
 export default function Page() {
-  return <Placeholder title="Balance" titleBn="ভারসাম্য" />;
+  return <Balance />;
 }

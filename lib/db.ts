@@ -1,5 +1,6 @@
 /** Guest-mode storage (IndexedDB). Free text such as the brain dump is never stored. */
 import Dexie, { type EntityTable } from "dexie";
+import type { Hours } from "./balance";
 import { eveningDateKey, wakeDateKey } from "./dates";
 
 export type MainStruggle = "scrolling" | "stress" | "work" | "diet";
@@ -37,10 +38,26 @@ export type MoodLog = {
   screenTimeEstimate?: number; // minutes
 };
 
+/** One row per day for the balance tools and the water count. */
+export type DayLog = {
+  date: string; // local "YYYY-MM-DD"
+  hours?: Hours;
+  shutdownDone?: boolean;
+  water?: number; // glasses
+};
+
+export type ChallengeProgress = {
+  id: string;
+  startedAt: string; // local "YYYY-MM-DD"
+  done: string[]; // days on which the task was ticked
+};
+
 export const db = new Dexie("unwind") as Dexie & {
   profile: EntityTable<Profile, "id">;
   sleepLogs: EntityTable<SleepLog, "date">;
   moodLogs: EntityTable<MoodLog, "id">;
+  dayLogs: EntityTable<DayLog, "date">;
+  challenges: EntityTable<ChallengeProgress, "id">;
 };
 
 db.version(1).stores({
@@ -48,6 +65,8 @@ db.version(1).stores({
   sleepLogs: "date",
   moodLogs: "++id, date",
 });
+
+db.version(2).stores({ dayLogs: "date", challenges: "id" });
 
 export const DEFAULT_PROFILE: Profile = {
   id: "me",
@@ -95,6 +114,31 @@ export async function saveEveningCheckIn(
   });
 }
 
+export async function updateDayLog(date: string, patch: Partial<Omit<DayLog, "date">>): Promise<void> {
+  await db.transaction("rw", db.dayLogs, async () => {
+    const current = (await db.dayLogs.get(date)) ?? { date };
+    await db.dayLogs.put({ ...current, ...patch, date });
+  });
+}
+
+export async function startChallenge(id: string, today: string): Promise<void> {
+  await db.transaction("rw", db.challenges, async () => {
+    if (!(await db.challenges.get(id))) await db.challenges.put({ id, startedAt: today, done: [] });
+  });
+}
+
+/** Ticks or unticks today. */
+export async function toggleChallengeDay(id: string, today: string): Promise<void> {
+  await db.transaction("rw", db.challenges, async () => {
+    const current = await db.challenges.get(id);
+    if (!current) return;
+    const done = current.done.includes(today)
+      ? current.done.filter((d) => d !== today)
+      : [...current.done, today];
+    await db.challenges.put({ ...current, done });
+  });
+}
+
 export type DataExport = {
   app: "unwind";
   version: 1;
@@ -102,23 +146,27 @@ export type DataExport = {
   profile: Profile[];
   sleepLogs: SleepLog[];
   moodLogs: MoodLog[];
+  dayLogs: DayLog[];
+  challenges: ChallengeProgress[];
 };
 
 /** Everything stored about the user, ready for JSON.stringify. */
 export async function exportAllData(): Promise<DataExport> {
-  return db.transaction("r", db.profile, db.sleepLogs, db.moodLogs, async () => ({
+  return db.transaction("r", db.tables, async () => ({
     app: "unwind" as const,
     version: 1 as const,
     exportedAt: new Date().toISOString(),
     profile: await db.profile.toArray(),
     sleepLogs: await db.sleepLogs.toArray(),
     moodLogs: await db.moodLogs.toArray(),
+    dayLogs: await db.dayLogs.toArray(),
+    challenges: await db.challenges.toArray(),
   }));
 }
 
 /** Empties every table. Language and theme preferences (localStorage) are not touched. */
 export async function deleteAllData(): Promise<void> {
-  await db.transaction("rw", db.profile, db.sleepLogs, db.moodLogs, async () => {
-    await Promise.all([db.profile.clear(), db.sleepLogs.clear(), db.moodLogs.clear()]);
+  await db.transaction("rw", db.tables, async () => {
+    await Promise.all(db.tables.map((table) => table.clear()));
   });
 }

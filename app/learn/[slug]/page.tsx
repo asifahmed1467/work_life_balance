@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/features/Placeholder";
+import { ArticleView } from "@/components/features/Learn";
+import { ARTICLES } from "@/content/articles";
 
-export const metadata: Metadata = { title: "Article" };
+type Props = { params: Promise<{ slug: string }> };
 
-export default function Page() {
-  return <Placeholder title="Article" titleBn="প্রবন্ধ" />;
+export const dynamicParams = false; // unknown slugs are a 404
+
+export function generateStaticParams() {
+  return ARTICLES.map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return { title: ARTICLES.find((a) => a.slug === slug)?.title[0] ?? "Article" };
+}
+
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  return <ArticleView slug={slug} />;
 }

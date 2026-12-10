@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/features/Placeholder";
+import { Learn } from "@/components/features/Learn";
 
 export const metadata: Metadata = { title: "Learn" };
 
 export default function Page() {
-  return <Placeholder title="Learn" titleBn="শিখুন" />;
+  return <Learn />;
 }

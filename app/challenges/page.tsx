@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/features/Placeholder";
+import { Challenges } from "@/components/features/Challenges";
 
-export const metadata: Metadata = { title: "Detox challenges" };
+export const metadata: Metadata = { title: "Challenges" };
 
 export default function Page() {
-  return <Placeholder title="Detox challenges" titleBn="ডিটক্স চ্যালেঞ্জ" />;
+  return <Challenges />;
 }

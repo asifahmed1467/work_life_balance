@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/features/Placeholder";
+import { Nutrition } from "@/components/features/Nutrition";
 
-export const metadata: Metadata = { title: "Nutrition" };
+export const metadata: Metadata = { title: "Eat for sleep" };
 
 export default function Page() {
-  return <Placeholder title="Nutrition" titleBn="পুষ্টি" />;
+  return <Nutrition />;
 }

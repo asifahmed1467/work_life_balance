@@ -78,7 +78,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         <ul className="mx-auto flex max-w-xl">
           {NAV.map(({ href, icon: Icon, en, bn }) => {
-            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            const active =
+              href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(href) || (href === "/balance" && /^\/(nutrition|challenges|learn)/.test(pathname));
             return (
               <li key={href} className="flex-1">
                 <Link
