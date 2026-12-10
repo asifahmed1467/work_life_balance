@@ -1,8 +1,10 @@
 "use client";
 
+import { useLiveQuery } from "dexie-react-hooks";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BreathingOrb } from "@/components/animations/BreathingOrb";
+import { DayNightBackground } from "@/components/animations/DayNightBackground";
 import { NightSky } from "@/components/animations/NightSky";
 import { PaperBoat } from "@/components/animations/PaperBoat";
 import { ScreenFade } from "@/components/animations/ScreenFade";
@@ -11,7 +13,7 @@ import { SoundMixer } from "@/components/audio/SoundMixer";
 import { useAudio } from "@/components/audio/store";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { markWindDownUsed } from "@/lib/db";
+import { getProfile, markWindDownUsed } from "@/lib/db";
 import { useT } from "@/lib/i18n";
 import { detectDistress } from "@/lib/safety";
 import { HelpCard } from "./HelpCard";
@@ -27,6 +29,8 @@ const PLAN: Record<Length, { breatheMinutes: number; fadeSeconds: number; timerM
 const STEPS: Phase[] = ["breathe", "dump", "sound", "fade"];
 const BIG = "min-h-14 w-full text-base";
 const QUIET = "min-h-12 w-full";
+const BACK = "min-h-14 px-6 text-base";
+const NEXT = "min-h-14 flex-1 text-base";
 
 export function WindDown() {
   const t = useT();
@@ -34,18 +38,27 @@ export function WindDown() {
   const [length, setLength] = useState<Length>(5);
   const [phase, setPhase] = useState<Phase>("start");
   const plan = PLAN[length];
+  const profile = useLiveQuery(getProfile);
 
   const start = (minutes: Length) => {
     setLength(minutes);
     setPhase("breathe");
+    // Remembered for insights and the guide; the routine works even if saving fails.
+    markWindDownUsed().catch(() => {});
   };
 
   const toSound = () => {
     const audio = useAudio.getState();
     if (audio.timerMinutes === null) audio.setTimer(plan.timerMinutes);
-    // Remembered for insights and the guide; the routine works even if saving fails.
-    markWindDownUsed().catch(() => {});
     setPhase("sound");
+  };
+
+  // With a sleep timer running, it ends the sound. Without one, fade out now that the screen is black.
+  const fadeOutSound = () => {
+    const audio = useAudio.getState();
+    if (audio.endsAt !== null || audio.playing.length === 0) return;
+    audio.setTimer(0.25); // 15 seconds, all of it fading
+    useAudio.setState({ timerMinutes: null }); // keep their "No timer" choice for next time
   };
 
   useEffect(() => {
@@ -58,12 +71,21 @@ export function WindDown() {
 
   return (
     <div className="dark flex flex-1 flex-col gap-5 text-foreground">
-      <NightSky />
+      <DayNightBackground bedtime={profile?.targetBedtime ?? "23:00"} className="fixed! inset-0 -z-10 min-h-dvh">
+        <NightSky className="bg-none!" />
+      </DayNightBackground>
 
       {stepNumber > 0 && (
-        <p className="text-center text-sm text-muted-foreground">
-          {t(`Step ${stepNumber} of 4`, `ধাপ ${num(stepNumber)} / ${num(4)}`)}
-        </p>
+        <div className="flex flex-col items-center gap-2">
+          <p className="text-sm text-muted-foreground">
+            {t(`Step ${stepNumber} of 4`, `ধাপ ${num(stepNumber)} / ${num(4)}`)}
+          </p>
+          <div aria-hidden className="flex w-40 gap-1.5">
+            {STEPS.map((step, i) => (
+              <span key={step} className={`h-1.5 flex-1 rounded-full ${i < stepNumber ? "bg-primary" : "bg-secondary"}`} />
+            ))}
+          </div>
+        </div>
       )}
 
       {phase === "start" && (
@@ -99,22 +121,35 @@ export function WindDown() {
               `৪ গুনে নিন, ৭ গুনে ধরুন, ৮ গুনে ছাড়ুন, প্রায় ${num(plan.breatheMinutes)} মিনিট। বেশি লম্বা লাগলে নিজের মতো করে নিন।`,
             )}
           </p>
-          <Button variant="secondary" className={BIG} onClick={() => setPhase("dump")}>
-            {t("Next", "পরের ধাপ")}
-          </Button>
+          <div className="flex w-full gap-3">
+            <Button variant="ghost" className={BACK} onClick={() => setPhase("start")}>
+              {t("Back", "পিছনে")}
+            </Button>
+            <Button variant="secondary" className={NEXT} onClick={() => setPhase("dump")}>
+              {t("Next", "পরের ধাপ")}
+            </Button>
+          </div>
         </div>
       )}
 
-      {phase === "dump" && <BrainDump onDone={toSound} />}
+      {phase === "dump" && <BrainDump onBack={() => setPhase("breathe")} onDone={toSound} />}
 
       {phase === "sound" && (
         <>
           <StepHeading>{t("Choose a sound", "একটা শব্দ বেছে নিন")}</StepHeading>
           <SoundMixer />
           <SleepTimer />
-          <Button className={BIG} onClick={() => setPhase("fade")}>
-            {t("Dim the screen", "পর্দা ম্লান করুন")}
-          </Button>
+          <p className="text-center text-sm text-muted-foreground">
+            {t("Sound is optional. It fades out when the timer ends, or with no timer, once the screen is dark.", "শব্দ না চালালেও চলবে। টাইমার শেষ হলে, আর টাইমার না থাকলে পর্দা অন্ধকার হলে শব্দ আস্তে আস্তে মিলিয়ে যাবে।")}
+          </p>
+          <div className="flex gap-3">
+            <Button variant="ghost" className={BACK} onClick={() => setPhase("dump")}>
+              {t("Back", "পিছনে")}
+            </Button>
+            <Button className={NEXT} onClick={() => setPhase("fade")}>
+              {t("Dim the screen", "পর্দা ম্লান করুন")}
+            </Button>
+          </div>
           <Button variant="ghost" className={QUIET} onClick={() => setPhase("done")}>
             {t("Skip the dimming", "ম্লান না করেই শেষ করুন")}
           </Button>
@@ -128,26 +163,36 @@ export function WindDown() {
           <p className="text-muted-foreground">
             {t("Put the phone down. You've done enough today.", "ফোনটা রেখে দিন। আজকের জন্য যথেষ্ট করেছেন।")}
           </p>
+          <Button variant="secondary" className={QUIET} onClick={() => setPhase("sound")}>
+            {t("Back to sounds", "শব্দে ফিরে যান")}
+          </Button>
           <Button variant="ghost" className={QUIET} onClick={() => setPhase("start")}>
             {t("Back to the start", "শুরুতে ফিরে যান")}
           </Button>
         </div>
       )}
 
-      <ScreenFade active={phase === "fade"} duration={plan.fadeSeconds} onCancel={() => setPhase("done")} />
+      <ScreenFade
+        active={phase === "fade"}
+        duration={plan.fadeSeconds}
+        onComplete={fadeOutSound}
+        onCancel={() => setPhase("done")}
+      />
     </div>
   );
 }
 
 /** The text lives only in this component's state. It is never stored or sent. */
-function BrainDump({ onDone }: { onDone: () => void }) {
+function BrainDump({ onBack, onDone }: { onBack: () => void; onDone: () => void }) {
   const t = useT();
   const [text, setText] = useState("");
   const [view, setView] = useState<"write" | "boat" | "help">("write");
 
-  const leave = (release: boolean) => {
+  // Every way out of the writing box checks for crisis language first.
+  const leave = (to: "release" | "skip" | "back") => {
     if (detectDistress(text)) setView("help");
-    else if (release && text.trim()) setView("boat");
+    else if (to === "back") onBack();
+    else if (to === "release" && text.trim()) setView("boat");
     else onDone();
   };
 
@@ -156,9 +201,14 @@ function BrainDump({ onDone }: { onDone: () => void }) {
       <div className="flex flex-col gap-4">
         <StepHeading>{t("That sounds really hard", "শুনে মনে হচ্ছে খুব কষ্টে আছেন")}</StepHeading>
         <HelpCard />
-        <Button variant="ghost" className={QUIET} onClick={onDone}>
-          {t("Continue winding down", "ঘুমের প্রস্তুতি চালিয়ে যান")}
-        </Button>
+        <div className="flex gap-3">
+          <Button variant="ghost" className={BACK} onClick={() => setView("write")}>
+            {t("Back", "পিছনে")}
+          </Button>
+          <Button variant="secondary" className={`${NEXT} h-auto whitespace-normal`} onClick={onDone}>
+            {t("Continue winding down", "ঘুমের প্রস্তুতি চালিয়ে যান")}
+          </Button>
+        </div>
       </div>
     );
   }
@@ -168,9 +218,14 @@ function BrainDump({ onDone }: { onDone: () => void }) {
       <div className="flex flex-1 flex-col justify-center gap-4">
         <StepHeading>{t("Letting it float away", "ভেসে যেতে দিন")}</StepHeading>
         <PaperBoat text={text.trim()} onDone={onDone} />
-        <Button variant="ghost" className={QUIET} onClick={onDone}>
-          {t("Next", "পরের ধাপ")}
-        </Button>
+        <div className="flex gap-3">
+          <Button variant="ghost" className={BACK} onClick={() => setView("write")}>
+            {t("Back", "পিছনে")}
+          </Button>
+          <Button variant="secondary" className={NEXT} onClick={onDone}>
+            {t("Next", "পরের ধাপ")}
+          </Button>
+        </div>
       </div>
     );
   }
@@ -190,15 +245,21 @@ function BrainDump({ onDone }: { onDone: () => void }) {
         aria-label={t("Your worries", "আপনার চিন্তা")}
         aria-describedby="dump-note"
         autoComplete="off"
+        spellCheck={false} // some browsers send spell-checked text to a server
         rows={5}
         className="min-h-36 bg-card text-base md:text-base"
       />
-      <Button className={BIG} disabled={!text.trim()} onClick={() => leave(true)}>
+      <Button className={BIG} disabled={!text.trim()} onClick={() => leave("release")}>
         {t("Put it away", "সরিয়ে রাখি")}
       </Button>
-      <Button variant="ghost" className={QUIET} onClick={() => leave(false)}>
-        {t("Skip", "এড়িয়ে যান")}
-      </Button>
+      <div className="flex gap-3">
+        <Button variant="ghost" className={BACK} onClick={() => leave("back")}>
+          {t("Back", "পিছনে")}
+        </Button>
+        <Button variant="secondary" className={NEXT} onClick={() => leave("skip")}>
+          {t("Skip", "এড়িয়ে যান")}
+        </Button>
+      </div>
     </div>
   );
 }
