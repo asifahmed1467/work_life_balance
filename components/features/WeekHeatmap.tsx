@@ -3,6 +3,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { lastDayKeys } from "@/lib/dates";
 import { db } from "@/lib/db";
+import { windDownGain } from "@/lib/guide";
 import { useLanguage, useT } from "@/lib/i18n";
 import { SLEEP_FACES } from "./ratings";
 import { useNumber } from "./shared";
@@ -19,6 +20,8 @@ export function WeekHeatmap() {
   );
   const byDate = new Map(logs?.map((log) => [log.date, log]));
 
+  const gain = Math.round((windDownGain(logs ?? []) ?? 0) * 10) / 10;
+
   const format = (key: string, weekday: "short" | "long") => {
     const [y, m, d] = key.split("-").map(Number);
     return new Intl.DateTimeFormat(locale, { weekday }).format(new Date(y, m - 1, d));
@@ -27,6 +30,14 @@ export function WeekHeatmap() {
   return (
     <section aria-labelledby="week-title" className="rounded-3xl bg-card p-4 text-card-foreground ring-1 ring-border">
       <h2 id="week-title" className="mb-3 text-center text-lg">{t("Your last 7 nights", "গত ৭ রাত")}</h2>
+      {gain >= 0.5 && (
+        <p className="mb-3 rounded-2xl bg-muted p-3 text-center text-sm font-semibold text-foreground">
+          {t(
+            `You slept about ${gain} h more on nights you used the wind-down.`,
+            `ঘুমের প্রস্তুতি নেওয়া রাতগুলোতে আপনি প্রায় ${num(gain)} ঘণ্টা বেশি ঘুমিয়েছেন।`,
+          )}
+        </p>
+      )}
       <ul className="grid grid-cols-7 gap-1">
         {days.map((key) => {
           const log = byDate.get(key);

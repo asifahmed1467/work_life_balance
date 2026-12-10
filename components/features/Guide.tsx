@@ -34,7 +34,8 @@ export function Guide() {
         </Button>
       )}
 
-      <details className="mt-6">
+      {/* Support lines open by themselves when the recent check-ins have felt low. */}
+      <details className="mt-6" open={tips?.some((tip) => tip.id === "low-mood")}>
         <summary className="flex min-h-12 cursor-pointer items-center justify-center text-sm font-semibold text-muted-foreground underline underline-offset-4">
           {t("Need to talk to someone?", "কারও সাথে কথা বলা দরকার?")}
         </summary>

@@ -8,7 +8,15 @@ import { db, upsertSleepLog, type Rating } from "@/lib/db";
 import { useT } from "@/lib/i18n";
 import { GuideLabel, TipCard, useTips } from "./MiraTip";
 import { SLEEP_FACES } from "./ratings";
-import { useNumber } from "./shared";
+import { Choice, useNumber } from "./shared";
+
+const MOODS: [Rating, string, string, string][] = [
+  [1, "😞", "Very low", "খুব খারাপ"],
+  [2, "😕", "Low", "খারাপ"],
+  [3, "😐", "Okay", "মোটামুটি"],
+  [4, "🙂", "Good", "ভালো"],
+  [5, "😊", "Great", "দারুণ"],
+];
 
 export function MorningCheckIn() {
   const t = useT();
@@ -18,13 +26,14 @@ export function MorningCheckIn() {
   const tips = useTips();
   const [quality, setQuality] = useState<Rating>();
   const [hours, setHours] = useState(7);
+  const [mood, setMood] = useState<Rating>();
   const [editing, setEditing] = useState(false);
   const [failed, setFailed] = useState(false);
 
   if (log === undefined) return null;
 
   const save = () =>
-    upsertSleepLog(today, { quality, hoursSlept: hours }).then(
+    upsertSleepLog(today, { quality, hoursSlept: hours, mood }).then(
       () => {
         setEditing(false);
         setQuality(undefined);
@@ -51,6 +60,7 @@ export function MorningCheckIn() {
           onClick={() => {
             setQuality(log.quality);
             setHours(log.hoursSlept ?? 7);
+            setMood(log.mood);
             setEditing(true);
           }}
         >
@@ -104,6 +114,22 @@ export function MorningCheckIn() {
         <Button variant="secondary" className="size-14 rounded-full text-2xl" onClick={() => step(0.5)} aria-label={t("Half an hour more", "আধা ঘণ্টা বেশি")}>
           +
         </Button>
+      </div>
+      <div role="group" aria-labelledby="mood-q" className="flex w-full flex-col gap-2">
+        <h3 id="mood-q" className="text-base">{t("And your mood this morning? (optional)", "আর আজ সকালে মন কেমন? (ঐচ্ছিক)")}</h3>
+        <div className="flex gap-2">
+          {MOODS.map(([value, emoji, en, bn]) => (
+            <Choice
+              key={value}
+              selected={mood === value}
+              onClick={() => setMood(mood === value ? undefined : value)}
+              aria-label={t(en, bn)}
+              className="min-w-0 flex-1 !px-0 text-2xl"
+            >
+              <span aria-hidden>{emoji}</span>
+            </Choice>
+          ))}
+        </div>
       </div>
       <Button className="min-h-14 w-full text-base" onClick={save}>
         {t("Save", "সেভ করুন")}

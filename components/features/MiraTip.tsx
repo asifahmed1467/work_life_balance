@@ -2,6 +2,7 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { addDays, localDateKey } from "@/lib/dates";
 import { db, getProfile } from "@/lib/db";
 import { pickTips, type Tip } from "@/lib/guide";
@@ -39,11 +40,12 @@ export function GuideLabel() {
 export function TipCard({ tip }: { tip: Tip }) {
   const t = useT();
   const language = useLanguage((s) => s.language);
+  const onGuide = usePathname() === "/guide";
   return (
     <article className="flex flex-col gap-2 rounded-3xl bg-card p-5 text-card-foreground ring-1 ring-border">
       <h2 className="text-xl">{tip.title[language]}</h2>
       <p className="leading-relaxed">{tip.body[language]}</p>
-      {tip.id === "low-mood" && (
+      {tip.id === "low-mood" && !onGuide && (
         <Link href="/guide" className="flex min-h-12 items-center font-semibold underline underline-offset-4">
           {t("Need to talk to someone?", "কারও সাথে কথা বলা দরকার?")}
         </Link>

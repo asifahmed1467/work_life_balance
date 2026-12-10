@@ -22,6 +22,7 @@ export type SleepLog = {
   date: string; // "YYYY-MM-DD"
   quality?: Rating; // absent until the morning check-in
   hoursSlept?: number;
+  mood?: Rating; // optional, from the morning check-in
   windDownUsed: boolean;
   updatedAt: number;
 };

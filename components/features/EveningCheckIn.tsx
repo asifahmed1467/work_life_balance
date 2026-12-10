@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { eveningDateKey } from "@/lib/dates";
 import { db, saveEveningCheckIn, type Rating } from "@/lib/db";
 import { useT } from "@/lib/i18n";
-import { Choice, StepHeading } from "./shared";
+import { Choice } from "./shared";
 
 type Option = [value: number, en: string, bn: string];
 
@@ -32,6 +32,8 @@ const QUESTIONS: { en: string; bn: string; options: Option[] }[] = [
     options: [[30, "Under 1 hour", "১ ঘণ্টার কম"], [90, "1 to 2 hours", "১ থেকে ২ ঘণ্টা"], [180, "3 to 4 hours", "৩ থেকে ৪ ঘণ্টা"], [300, "5 hours or more", "৫ ঘণ্টা বা বেশি"]],
   },
 ];
+
+const focusOnMount = (node: HTMLHeadingElement | null) => node?.focus({ preventScroll: true });
 
 export function EveningCheckIn() {
   const t = useT();
@@ -78,7 +80,15 @@ export function EveningCheckIn() {
 
   return (
     <section className="flex flex-col gap-3">
-      <StepHeading key={answers.length}>{t(question.en, question.bn)}</StepHeading>
+      {/* Focus follows each new question, but not the first one: opening the page must not jump. */}
+      <h2
+        key={answers.length}
+        ref={answers.length ? focusOnMount : undefined}
+        tabIndex={-1}
+        className="text-center text-xl outline-none"
+      >
+        {t(question.en, question.bn)}
+      </h2>
       {question.options.map(([value, en, bn]) => (
         <Choice key={`${answers.length}-${value}`} onClick={() => answer(value)}>
           {t(en, bn)}

@@ -24,6 +24,16 @@ function lastThreeQualities(sleepLogs: SleepLog[], today: Date): number[] {
   return qualities.every((q) => q !== undefined) ? (qualities as number[]) : [];
 }
 
+/** Extra hours slept on wind-down nights; undefined until there are two nights of each. */
+export function windDownGain(sleepLogs: SleepLog[]): number | undefined {
+  const hoursWhere = (used: boolean) =>
+    sleepLogs.flatMap((l) => (l.windDownUsed === used && l.hoursSlept !== undefined ? [l.hoursSlept] : []));
+  const withWindDown = hoursWhere(true);
+  const without = hoursWhere(false);
+  if (withWindDown.length < 2 || without.length < 2) return undefined;
+  return average(withWindDown) - average(without);
+}
+
 /** Matching tips, most relevant first. Always returns at least the general ones. */
 export function pickTips({ sleepLogs, moodLogs, profile, today = new Date() }: GuideData): Tip[] {
   const ids: string[] = [];
@@ -48,13 +58,7 @@ export function pickTips({ sleepLogs, moodLogs, profile, today = new Date() }: G
     if ((latest.screenTimeEstimate ?? 0) >= 180) ids.push("screen-time");
   }
 
-  const hoursWhere = (used: boolean) =>
-    week.flatMap((l) => (l.windDownUsed === used && l.hoursSlept !== undefined ? [l.hoursSlept] : []));
-  const withWindDown = hoursWhere(true);
-  const without = hoursWhere(false);
-  if (withWindDown.length >= 2 && without.length >= 2 && average(withWindDown) - average(without) >= 0.5) {
-    ids.push("wind-down-helps");
-  }
+  if ((windDownGain(week) ?? 0) >= 0.5) ids.push("wind-down-helps");
 
   if (nights.length && nights.every((q) => q >= 4)) ids.push("good-streak");
   if (profile?.mainStruggle) ids.push(`struggle-${profile.mainStruggle}`);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import content from "@/content/tips.json";
 import type { MoodLog, SleepLog } from "./db";
-import { pickTips } from "./guide";
+import { pickTips, windDownGain } from "./guide";
 
 const today = new Date(2026, 11, 10, 9, 0);
 const night = (date: string, quality: SleepLog["quality"], hoursSlept = 7, windDownUsed = false): SleepLog =>
@@ -36,6 +36,12 @@ describe("pickTips", () => {
         night("2026-12-10", 3, 8, true),
       ]),
     ).toContain("wind-down-helps");
+  });
+
+  it("measures the wind-down difference only with two nights of each", () => {
+    const logs = [night("2026-12-07", 3, 6), night("2026-12-08", 3, 7), night("2026-12-09", 3, 8, true)];
+    expect(windDownGain(logs)).toBeUndefined();
+    expect(windDownGain([...logs, night("2026-12-10", 3, 8, true)])).toBe(1.5);
   });
 
   it("falls back to general tips", () => {
