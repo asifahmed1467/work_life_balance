@@ -1,5 +1,7 @@
 // The three journeys from plan.md 7.3, MVP scope (no accounts, no push notifications).
 // SLOWMO=200 npx playwright test --headed   to watch them.
+// UNVERIFIED: not run since the latest source edits. Selectors were checked by reading
+// the components only (browser automation is off for this round).
 import { expect, test, type Page } from "@playwright/test";
 
 /** Counts looping audio sources that are actually running. */

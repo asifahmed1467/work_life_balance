@@ -14,6 +14,8 @@ export type BreathingOrbProps = {
   size?: number;
   running?: boolean;
   onCycle?: (count: number) => void;
+  /** Read each phase aloud to screen readers. Turn off where the orb is only decoration. */
+  announce?: boolean;
   /** Optional rest after breathing out (box breathing). */
   holdAfter?: number;
 };
@@ -31,6 +33,7 @@ export function BreathingOrb({
   running = true,
   onCycle,
   holdAfter = 0,
+  announce = true,
 }: BreathingOrbProps) {
   const t = useT();
   const reduced = useReducedMotion();
@@ -93,11 +96,12 @@ export function BreathingOrb({
     holdOut: t("Hold", "ধরে রাখুন"),
   }[phase];
 
+  // A parent may lower the height cap with the --orb-cap CSS variable (the landing page does while sound plays).
   return (
     <LazyMotion features={loadFeatures}>
       <div
         className="relative mx-auto aspect-square shrink-0"
-        style={{ width: `min(${size}px, 80vw, 30svh)` }}
+        style={{ width: `min(${size}px, 80vw, var(--orb-cap, 30svh))` }}
       >
         <div aria-hidden className="absolute inset-0 rounded-full border border-lavender/40" />
         <m.div
@@ -115,10 +119,10 @@ export function BreathingOrb({
           transition={transition}
         />
         <p
-          aria-live="polite"
+          aria-live={announce ? "polite" : "off"}
           className="absolute inset-0 flex items-center justify-center px-2 text-center text-base font-semibold text-night-deep"
         >
-          <span key={label} className={styles.label}>
+          <span key={label} className={`${styles.label} block max-w-[55%]`}>
             {label}
           </span>
         </p>

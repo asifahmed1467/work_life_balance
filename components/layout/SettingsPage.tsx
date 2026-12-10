@@ -91,7 +91,7 @@ export function SettingsPage() {
       <ul className="flex flex-wrap gap-x-4">
         {([["/about", "About", "পরিচিতি"], ["/privacy", "Privacy", "গোপনীয়তা"], ["/disclaimer", "Disclaimer", "ঘোষণা"]] as const).map(([href, en, bn]) => (
           <li key={href}>
-            <Link href={href} className="inline-flex min-h-12 items-center underline underline-offset-4">{t(en, bn)}</Link>
+            <Link href={href} className="inline-flex min-h-12 min-w-12 items-center justify-center underline underline-offset-4">{t(en, bn)}</Link>
           </li>
         ))}
       </ul>

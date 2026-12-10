@@ -49,7 +49,11 @@ export function pickTips({ sleepLogs, moodLogs, profile, today = new Date() }: G
   if (recentHours.length >= 2 && average(recentHours) < 6) ids.push("short-sleep");
 
   const moods = moodLogs.filter((l) => l.date >= weekAgo).sort((a, b) => a.date.localeCompare(b.date));
-  if (moods.filter((l) => l.mood <= 2).length >= 3) ids.push("low-mood");
+  // Evening and morning check-ins both count; a day with both counts once.
+  const lowDays = new Set(
+    [...moods, ...week].flatMap((l) => (l.mood !== undefined && l.mood <= 2 ? [l.date] : [])),
+  );
+  if (lowDays.size >= 3) ids.push("low-mood");
 
   const latest = moods.at(-1);
   if (latest && latest.date >= twoDaysAgo) {

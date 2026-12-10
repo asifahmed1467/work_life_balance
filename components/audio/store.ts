@@ -30,6 +30,7 @@ type AudioState = {
   playing: SoundId[];
   volumes: Record<SoundId, number>; // 0 to 1
   timerMinutes: number | null;
+  timerChosen: boolean; // a timer, or "No timer", has been set
   endsAt: number | null; // epoch ms; set only while something plays
   ending: boolean; // the timer fade-out has begun
   play: (id: SoundId) => void;
@@ -73,8 +74,8 @@ function howlFor({ Howl }: typeof import("howler"), id: SoundId): Howl {
       loop: true,
       volume: 0,
       onloaderror: () => {
+        useAudio.getState().stop(id); // also ends the countdown if nothing else plays
         howls.delete(id);
-        useAudio.setState((s) => ({ playing: s.playing.filter((p) => p !== id) }));
       },
     });
     howls.set(id, howl);
@@ -151,6 +152,7 @@ export const useAudio = create<AudioState>((set, get) => {
     playing: [],
     volumes: { rain: 0.6, ocean: 0.6, forest: 0.6, "brown-noise": 0.5, piano: 0.5 },
     timerMinutes: null,
+    timerChosen: false,
     endsAt: null,
     ending: false,
 
@@ -199,7 +201,7 @@ export const useAudio = create<AudioState>((set, get) => {
 
     setTimer: (minutes) => {
       const wasEnding = get().ending;
-      set({ timerMinutes: minutes });
+      set({ timerMinutes: minutes, timerChosen: true });
       startTimer(minutes);
       if (wasEnding) for (const id of get().playing) howls.get(id)?.volume(get().volumes[id]);
     },

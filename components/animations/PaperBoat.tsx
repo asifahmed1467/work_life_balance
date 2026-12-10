@@ -64,7 +64,7 @@ export function PaperBoat({ text, onDone }: PaperBoatProps) {
 
       <div
         aria-hidden
-        className={`${styles.voyage} ${reduced ? styles.still : ""} ${
+        className={`${styles.voyage} ${
           stage === "sail" ? (reduced ? styles.dimmed : styles.sailing) : ""
         } ${unseen ? styles.unseen : ""} ${
           stage === "fold" ? styles.appearing : ""

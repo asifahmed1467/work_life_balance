@@ -55,7 +55,7 @@ export function WindDown() {
 
   const toSound = () => {
     const audio = useAudio.getState();
-    if (audio.timerMinutes === null) audio.setTimer(plan.timerMinutes);
+    if (!audio.timerChosen) audio.setTimer(plan.timerMinutes);
     setPhase("sound");
   };
 

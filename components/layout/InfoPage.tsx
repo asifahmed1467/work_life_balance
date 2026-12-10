@@ -98,7 +98,7 @@ export function InfoPage({ page }: { page: keyof typeof PAGES }) {
           .filter((k) => k !== page)
           .map((k) => (
             <li key={k}>
-              <Link href={`/${k}`} className="inline-flex min-h-12 items-center underline underline-offset-4">
+              <Link href={`/${k}`} className="inline-flex min-h-12 min-w-12 items-center justify-center underline underline-offset-4">
                 {t(...PAGES[k].title)}
               </Link>
             </li>

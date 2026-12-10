@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { BookOpen, House, MessageCircle, Moon, Scale, Settings } from "lucide-react";
 import { NowPlayingBar } from "@/components/audio/NowPlayingBar";
+import { preloadAudio } from "@/components/audio/store";
 import { useRestoreLanguage, useT } from "@/lib/i18n";
 import { isNight, THEME_KEY, type ThemeChoice } from "@/lib/theme";
 
@@ -35,9 +36,17 @@ function useAutoTheme() {
 function useServiceWorker() {
   useEffect(() => {
     // Not in development: cached files would hide live edits.
-    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
-    }
+    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register(`/sw.js?v=${process.env.NEXT_PUBLIC_BUILD_ID}`).catch(() => {});
+    const cacheLoaded = async () => {
+      const { active } = await navigator.serviceWorker.ready;
+      await preloadAudio(); // so the sound player is available offline
+      active?.postMessage({ cache: performance.getEntriesByType("resource").map((e) => e.name) });
+    };
+    cacheLoaded();
+    // After a redeploy the first message reaches the old worker, so send it again to the new one.
+    navigator.serviceWorker.addEventListener("controllerchange", cacheLoaded);
+    return () => navigator.serviceWorker.removeEventListener("controllerchange", cacheLoaded);
   }, []);
 }
 
