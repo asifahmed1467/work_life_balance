@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand colours (plan.md 6.1) */
+  --color-night-deep: #0b1026;
+  --color-night-indigo: #1e2a5a;
+  --color-lavender: #a8a3d9;
+  --color-moon: #f5d7a1;
+  --color-cream: #faf7f2;
+  --color-sage: #a3c4a8;
+  --color-sky-soft: #bfd7ea;
+
+  --font-sans: var(--font-nunito), var(--font-bangla), system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), var(--font-bangla), Georgia, serif;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: 2rem;
+}
+
+/* Day palette */
+:root {
+  --radius: 1rem;
+  --background: #faf7f2;
+  --foreground: #0b1026;
+  --card: #ffffff;
+  --card-foreground: #0b1026;
+  --popover: #ffffff;
+  --popover-foreground: #0b1026;
+  --primary: #a3c4a8;
+  --primary-foreground: #0b1026;
+  --secondary: #bfd7ea;
+  --secondary-foreground: #0b1026;
+  --muted: #efeae1;
+  --muted-foreground: #4a5068;
+  --accent: #bfd7ea;
+  --accent-foreground: #0b1026;
+  --destructive: #a63a3a;
+  --border: #e2dccf;
+  --input: #8c8678;
+  --ring: #3f6b49;
+  color-scheme: light;
+}
+
+/* Night palette: set on <html> by time of day, or on any wrapper to force night */
+.dark {
+  --background: #0b1026;
+  --foreground: #f1effa;
+  --card: #1e2a5a;
+  --card-foreground: #f1effa;
+  --popover: #1e2a5a;
+  --popover-foreground: #f1effa;
+  --primary: #f5d7a1;
+  --primary-foreground: #0b1026;
+  --secondary: #2a376b;
+  --secondary-foreground: #f1effa;
+  --muted: #18214a;
+  --muted-foreground: #bcb8e3;
+  --accent: #2a376b;
+  --accent-foreground: #f1effa;
+  --destructive: #f0a3a3;
+  --border: #323e72;
+  --input: #6b74a8;
+  --ring: #a8a3d9;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  .dark {
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+  /* Thumb-friendly targets (plan.md 4.5) */
+  [data-slot="button"],
+  [data-slot="input"],
+  select {
+    min-height: 3rem;
+    min-width: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
